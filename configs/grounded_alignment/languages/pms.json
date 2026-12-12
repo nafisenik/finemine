@@ -1,0 +1,34 @@
+{
+ "code": "pms",
+ "name": "Piedmontese",
+ "autonym": "Piemontèis",
+ "glottolog_name": "Piemontese",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Piedmontese has a codified orthography that uses ë and ò and the digraph eu, with written stress marks."
+ ],
+ "pitfalls": [
+  "Glottolog classifies Piedmontese with Western Romance alongside French rather than with Italian, which is why French can rank as its closest eligible relative even though Piedmont is in Italy."
+ ],
+ "target_languages": [
+  "en",
+  "fr"
+ ],
+ "evidence_languages": [
+  "en",
+  "fr",
+  "es",
+  "it",
+  "ca",
+  "lmo",
+  "ht",
+  "ceb",
+  "sw"
+ ]
+}

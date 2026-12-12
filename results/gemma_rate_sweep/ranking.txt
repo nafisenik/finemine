@@ -1,0 +1,10 @@
+2/2 arms, mean dev chrf2pp +0.616: --epochs 12.0 --lora-learning-rate 3e-05 --patience 5
+    glk-en/human             +0.514
+    glk-en/ours              +0.717
+2/2 arms, mean dev chrf2pp +0.417: --epochs 12.0 --lora-learning-rate 0.0001 --patience 5
+    glk-en/human             +0.392
+    glk-en/ours              +0.443
+0/2 arms, mean dev chrf2pp -0.290: --epochs 12.0 --lora-learning-rate 0.0003 --patience 5
+    glk-en/human             -0.173
+    glk-en/ours              -0.407
+--epochs 12.0 --lora-learning-rate 3e-05 --patience 5

@@ -1,0 +1,15 @@
+run gen_mzn, metric chrF++ (one reference)
+
+lang-pivot  test source      direction          n    model     nllb   margin
+mzn-en      parme            low_to_pivot     200    29.45        -        -
+mzn-en      parme            pivot_to_low     200    16.35        -        -
+mzn-fa      parme            low_to_pivot     200    43.66        -        -
+mzn-fa      parme            pivot_to_low     200    24.67        -        -
+
+asymmetry per test source (low_to_pivot minus pivot_to_low):
+  mzn-en parme            raw +13.10   anchored -
+  mzn-fa parme            raw +18.99   anchored -
+
+no baseline supplied, so only the raw column exists. Raw chrF++ is not comparable across directions: pass --baseline with NLLB hypotheses for the same records to get the anchored column, which is.
+
+Sources are never pooled. bar/nalibasid has English originals and glk/gil1000 has Gilaki originals, so they flatter opposite directions; an asymmetry that keeps its sign across both is the model's, not the test set's.

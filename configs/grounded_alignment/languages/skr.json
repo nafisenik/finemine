@@ -1,0 +1,29 @@
+{
+ "code": "skr",
+ "name": "Saraiki",
+ "autonym": "سرائیکی",
+ "glottolog_name": "Saraiki",
+ "family": "Indo-European",
+ "script": "Perso-Arabic",
+ "script_names": [
+  "ARABIC"
+ ],
+ "direction": "right to left",
+ "role": "source",
+ "orthography": [
+  "Perso-Arabic script, right to left, based on the Urdu alphabet.",
+  "Saraiki has implosive consonants written with letters Urdu does not use: ٻ, ڄ, ݙ and ڳ. They are not typographic variants and must not be replaced with their non-implosive counterparts."
+ ],
+ "target_languages": [
+  "en",
+  "pa"
+ ],
+ "evidence_languages": [
+  "en",
+  "pa",
+  "ur",
+  "bn",
+  "hi",
+  "mr"
+ ]
+}

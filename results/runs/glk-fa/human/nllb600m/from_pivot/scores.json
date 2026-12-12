@@ -1,0 +1,34 @@
+{
+ "language": "glk",
+ "pivot": "fa",
+ "arm": "human",
+ "model": "nllb600m",
+ "direction": "from_pivot",
+ "trained_on": "from_pivot",
+ "model_source": "/mnt/nikeghbal/gga/dist/data_value/runs/glk-fa/human/nllb600m/from_pivot/model",
+ "test_pairs": 1999,
+ "test_sources": [
+  "gil1000",
+  "parme"
+ ],
+ "by_test_source": {
+  "gil1000": {
+   "pairs": 999,
+   "chrf2pp": 8.858617120738401,
+   "chrf2": 11.181014961895466,
+   "bleu": 0.07680762140846577
+  },
+  "parme": {
+   "pairs": 1000,
+   "chrf2pp": 10.450106328820329,
+   "chrf2": 12.698687818472987,
+   "bleu": 0.14192510257697433
+  }
+ },
+ "chrf2pp": 9.90246831636694,
+ "chrf2": 12.173074559123016,
+ "bleu": 0.10757643025534296,
+ "ter": 121.09356770630785,
+ "length_ratio": 1.101,
+ "comet22": null
+}

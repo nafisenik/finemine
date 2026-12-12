@@ -1,0 +1,25 @@
+{
+ "run": "gen_germanic",
+ "finished_at": "2026-11-28T12:36:02Z",
+ "model": "gpt-6-sol",
+ "provider": "astra",
+ "effort": "medium",
+ "thinking": true,
+ "temperature": 0.1,
+ "tools": [],
+ "eval_build": "eval_20261115T134210Z",
+ "split": "test",
+ "sample": 200,
+ "batch": 50,
+ "seed": 42,
+ "languages": [
+  "bar",
+  "als",
+  "frr"
+ ],
+ "pivots": null,
+ "batches_written_this_run": 74,
+ "batches_failed": 0,
+ "batches_total": 74,
+ "measures": "the generator itself, not a trained system"
+}

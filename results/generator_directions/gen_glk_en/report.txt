@@ -1,0 +1,15 @@
+run gen_glk_en, metric chrF++ (one reference)
+
+lang-pivot  test source      direction          n    model     nllb   margin
+glk-en      gil1000          low_to_pivot     300    45.32        -        -
+glk-en      gil1000          pivot_to_low     300    11.88        -        -
+glk-en      smol             low_to_pivot     300    38.32        -        -
+glk-en      smol             pivot_to_low     300    21.88        -        -
+
+asymmetry per test source (low_to_pivot minus pivot_to_low):
+  glk-en gil1000          raw +33.43   anchored -
+  glk-en smol             raw +16.43   anchored -
+
+no baseline supplied, so only the raw column exists. Raw chrF++ is not comparable across directions: pass --baseline with NLLB hypotheses for the same records to get the anchored column, which is.
+
+Sources are never pooled. bar/nalibasid has English originals and glk/gil1000 has Gilaki originals, so they flatter opposite directions; an asymmetry that keeps its sign across both is the model's, not the test set's.

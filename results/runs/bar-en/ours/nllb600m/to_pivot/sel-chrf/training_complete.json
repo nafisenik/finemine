@@ -1,0 +1,43 @@
+{
+ "dev": {
+  "evaluations": 20,
+  "best_eval_loss": 2.3417439460754395,
+  "best_eval_chrf2pp": 38.59114817638613,
+  "final_eval_loss": 2.3421146869659424,
+  "best_at_fraction": 0.5
+ },
+ "base": "facebook/nllb-200-distilled-600M",
+ "model": "nllb600m",
+ "direction": "to_pivot",
+ "trained_directions": [
+  "to_pivot"
+ ],
+ "tags": {
+  "low": "bar_Latn",
+  "pivot": "eng_Latn",
+  "added": true,
+  "seeded_from": "deu_Latn",
+  "low_id": 256204,
+  "pivot_id": 256047
+ },
+ "unit": "sentence",
+ "window": 3,
+ "examples": 105419,
+ "train_pairs": 105419,
+ "dev_pairs": 1073,
+ "epochs": 3,
+ "learning_rate": 3e-05,
+ "seed": 42,
+ "label_smoothing": 0.0,
+ "dropout": null,
+ "select_on": "chrf",
+ "patience": 0,
+ "warmup_steps": 0,
+ "max_steps": 0,
+ "batch_size": 16,
+ "accumulation": 4,
+ "seconds": 1279.9,
+ "train_loss": 5.667215686785751,
+ "gpu": "NVIDIA H200 NVL",
+ "cuda_visible_devices": "1"
+}

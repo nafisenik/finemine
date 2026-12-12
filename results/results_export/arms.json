@@ -1,0 +1,1859 @@
+{
+ "baseline_all": {
+  "declared_in_code": true,
+  "description": "every record the gathered baseline release holds for this pair, including the LLM translations and entity lists -- the most data a practitioner could assemble today without mining anything themselves",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "als-en",
+   "bar-de",
+   "bar-en",
+   "frr-en",
+   "glk-en",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 545
+   },
+   "als-en": {
+    "pairs": 108549,
+    "pivot_words": 20214938
+   },
+   "bar-de": {
+    "pairs": 56409,
+    "pivot_words": 664058
+   },
+   "bar-en": {
+    "pairs": 107960,
+    "pivot_words": 11489685
+   },
+   "frr-de": {
+    "pairs": 123,
+    "pivot_words": 774
+   },
+   "frr-en": {
+    "pairs": 4588,
+    "pivot_words": 31993
+   },
+   "glk-en": {
+    "pairs": 4088,
+    "pivot_words": 582901
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 30075
+   },
+   "mzn-en": {
+    "pairs": 3026,
+    "pivot_words": 38428
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 106861
+   }
+  },
+  "sources": [
+   "baseline_all"
+  ]
+ },
+ "baseline_finetranslations": {
+  "declared_in_code": true,
+  "description": "the FineTranslations half of the gathered baseline, on its own",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 108540,
+    "pivot_words": 20214767
+   },
+   "bar-en": {
+    "pairs": 62681,
+    "pivot_words": 11214003
+   },
+   "glk-en": {
+    "pairs": 3024,
+    "pivot_words": 573871
+   }
+  },
+  "sources": [
+   "baseline_finetranslations"
+  ]
+ },
+ "baseline_tatoeba": {
+  "declared_in_code": true,
+  "description": "the Tatoeba half of the gathered baseline, on its own",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [],
+  "size_by_pair": {
+   "bar-de": {
+    "pairs": 14,
+    "pivot_words": 86
+   },
+   "bar-en": {
+    "pairs": 19,
+    "pivot_words": 143
+   },
+   "frr-de": {
+    "pairs": 117,
+    "pivot_words": 697
+   },
+   "frr-en": {
+    "pairs": 2,
+    "pivot_words": 8
+   }
+  },
+  "sources": [
+   "baseline_tatoeba"
+  ]
+ },
+ "baseline_translatewiki": {
+  "declared_in_code": true,
+  "description": "the translatewiki half of the gathered baseline, on its own",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "frr-en",
+   "glk-en",
+   "mzn-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 5,
+    "pivot_words": 80
+   },
+   "bar-en": {
+    "pairs": 2535,
+    "pivot_words": 12637
+   },
+   "frr-en": {
+    "pairs": 4582,
+    "pivot_words": 31917
+   },
+   "glk-en": {
+    "pairs": 982,
+    "pivot_words": 3679
+   },
+   "mzn-en": {
+    "pairs": 2388,
+    "pivot_words": 12231
+   }
+  },
+  "sources": [
+   "baseline_translatewiki"
+  ]
+ },
+ "baseline_wikimatrix": {
+  "declared_in_code": true,
+  "description": "the WikiMatrix half of the gathered baseline, on its own",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-de": {
+    "pairs": 41943,
+    "pivot_words": 583183
+   },
+   "bar-en": {
+    "pairs": 16980,
+    "pivot_words": 167537
+   }
+  },
+  "sources": [
+   "baseline_wikimatrix"
+  ]
+ },
+ "baseline_wikimedia": {
+  "declared_in_code": true,
+  "description": "the wikimedia half of the gathered baseline, on its own",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 545
+   },
+   "als-en": {
+    "pairs": 4,
+    "pivot_words": 91
+   },
+   "bar-de": {
+    "pairs": 3077,
+    "pivot_words": 62272
+   },
+   "bar-en": {
+    "pairs": 1413,
+    "pivot_words": 39991
+   },
+   "frr-de": {
+    "pairs": 6,
+    "pivot_words": 77
+   },
+   "frr-en": {
+    "pairs": 4,
+    "pivot_words": 68
+   },
+   "glk-en": {
+    "pairs": 82,
+    "pivot_words": 5351
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 30075
+   },
+   "mzn-en": {
+    "pairs": 638,
+    "pivot_words": 26197
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 106861
+   }
+  },
+  "sources": [
+   "baseline_wikimedia"
+  ]
+ },
+ "baseline_xlent": {
+  "declared_in_code": true,
+  "description": "the XLEnt half of the gathered baseline, on its own",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-de": {
+    "pairs": 11375,
+    "pivot_words": 18517
+   },
+   "bar-en": {
+    "pairs": 24332,
+    "pivot_words": 55374
+   }
+  },
+  "sources": [
+   "baseline_xlent"
+  ]
+ },
+ "bt_only": {
+  "declared_in_code": true,
+  "description": "the back-translated data alone. Not expected to win -- it is the diagnostic that says whether the synthetic pairs carry signal at all before they are mixed in",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en",
+   "glk-fa"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 49999,
+    "pivot_words": 795992
+   },
+   "glk-en": {
+    "pairs": 20512,
+    "pivot_words": 417058
+   },
+   "glk-fa": {
+    "pairs": 20516,
+    "pivot_words": 407868
+   }
+  },
+  "sources": []
+ },
+ "finetrans_clean": {
+  "declared_in_code": true,
+  "description": "FineTranslations as its own authors would have it filtered: GlotLID v4 agreement at 0.90 or better. Blind LLM translation at web scale, the rival most practitioners will actually reach for",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 76523,
+    "pivot_words": 14499882
+   },
+   "bar-en": {
+    "pairs": 31569,
+    "pivot_words": 5642588
+   },
+   "glk-en": {
+    "pairs": 2011,
+    "pivot_words": 383085
+   }
+  },
+  "sources": [
+   "finetrans_clean"
+  ]
+ },
+ "finetrans_nonwiki": {
+  "declared_in_code": true,
+  "description": "the rest of FineTranslations -- crawled web pages, forums and documents. If its lead lives here and not in the Wikipedia half, the lead is domain breadth, not quality",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 71372,
+    "pivot_words": 13638237
+   },
+   "bar-en": {
+    "pairs": 46021,
+    "pivot_words": 8633512
+   },
+   "glk-en": {
+    "pairs": 2464,
+    "pivot_words": 490113
+   }
+  },
+  "sources": [
+   "finetrans_nonwiki"
+  ]
+ },
+ "finetrans_nonwiki_matched_wiki": {
+  "declared_in_code": true,
+  "description": "the non-Wikipedia half at the Wikipedia half's word count: same corpus, same pipeline, same translator, same record granularity, equal text -- so a difference on test is attributable to the source domain",
+  "match_axis": "pivot_words",
+  "matched_against": "finetrans_wiki",
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 34405,
+    "pivot_words": 6578905
+   },
+   "bar-en": {
+    "pairs": 13685,
+    "pivot_words": 2580525
+   },
+   "glk-en": {
+    "pairs": 417,
+    "pivot_words": 84488
+   }
+  },
+  "sources": [
+   "finetrans_nonwiki"
+  ]
+ },
+ "finetrans_wiki": {
+  "declared_in_code": true,
+  "description": "FineTranslations restricted to articles on the language's own Wikipedia: the same domain our corpus is mined from, so the only remaining difference is who produced the translation",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 37168,
+    "pivot_words": 6576530
+   },
+   "bar-en": {
+    "pairs": 16660,
+    "pivot_words": 2580491
+   },
+   "glk-en": {
+    "pairs": 560,
+    "pivot_words": 83758
+   }
+  },
+  "sources": [
+   "finetrans_wiki"
+  ]
+ },
+ "finetrans_wordmatched": {
+  "declared_in_code": true,
+  "description": "FineTranslations cut to the same number of English words as the ours arm it is compared with, since matching on pair count gave it ~12x the text",
+  "match_axis": "pivot_words",
+  "matched_against": "ours_matched_finetrans",
+  "scored_for_pairs": [],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 8323,
+    "pivot_words": 1551079
+   },
+   "bar-en": {
+    "pairs": 4496,
+    "pivot_words": 812706
+   },
+   "glk-en": {
+    "pairs": 232,
+    "pivot_words": 45449
+   }
+  },
+  "sources": [
+   "finetrans_clean"
+  ]
+ },
+ "finetrans_wordmatched_nonwiki": {
+  "declared_in_code": true,
+  "description": "the non-Wikipedia half at equal word count, isolating domain breadth from sheer volume",
+  "match_axis": "pivot_words",
+  "matched_against": "ours_matched_finetrans_nonwiki",
+  "scored_for_pairs": [],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 5398,
+    "pivot_words": 1022841
+   },
+   "bar-en": {
+    "pairs": 3131,
+    "pivot_words": 602170
+   },
+   "glk-en": {
+    "pairs": 184,
+    "pivot_words": 36516
+   }
+  },
+  "sources": [
+   "finetrans_nonwiki"
+  ]
+ },
+ "finetrans_wordmatched_wiki": {
+  "declared_in_code": true,
+  "description": "the Wikipedia half at equal word count: same domain and same quantity of text, so the only remaining difference is who translated it",
+  "match_axis": "pivot_words",
+  "matched_against": "ours_matched_finetrans_wiki",
+  "scored_for_pairs": [],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 2986,
+    "pivot_words": 532531
+   },
+   "bar-en": {
+    "pairs": 1384,
+    "pivot_words": 217916
+   },
+   "glk-en": {
+    "pairs": 59,
+    "pivot_words": 8312
+   }
+  },
+  "sources": [
+   "finetrans_wiki"
+  ]
+ },
+ "gga_bge_m3": {
+  "declared_in_code": true,
+  "description": "the bge_m3 arm of the size-controlled 20k Bavarian comparison",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 19998,
+    "pivot_words": 412985
+   }
+  },
+  "sources": [
+   "gga_bge_m3"
+  ]
+ },
+ "gga_blind": {
+  "declared_in_code": true,
+  "description": "the blind arm of the size-controlled 20k Bavarian comparison",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 19997,
+    "pivot_words": 323212
+   }
+  },
+  "sources": [
+   "gga_blind"
+  ]
+ },
+ "gga_laser": {
+  "declared_in_code": true,
+  "description": "the laser arm of the size-controlled 20k Bavarian comparison",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 19997,
+    "pivot_words": 490005
+   }
+  },
+  "sources": [
+   "gga_laser"
+  ]
+ },
+ "gga_variant_a": {
+  "declared_in_code": true,
+  "description": "the variant_a arm of the size-controlled 20k Bavarian comparison",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 19997,
+    "pivot_words": 322629
+   }
+  },
+  "sources": [
+   "gga_variant_a"
+  ]
+ },
+ "gga_variant_b": {
+  "declared_in_code": true,
+  "description": "the variant_b arm of the size-controlled 20k Bavarian comparison",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 19996,
+    "pivot_words": 321947
+   }
+  },
+  "sources": [
+   "gga_variant_b"
+  ]
+ },
+ "human": {
+  "declared_in_code": true,
+  "description": "PARME's human translations; the strongest rival, and tiny",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "glk-en": {
+    "pairs": 3420,
+    "pivot_words": 38877
+   },
+   "glk-fa": {
+    "pairs": 3420,
+    "pivot_words": 43953
+   },
+   "mzn-en": {
+    "pairs": 2344,
+    "pivot_words": 22821
+   },
+   "mzn-fa": {
+    "pairs": 2345,
+    "pivot_words": 24576
+   }
+  },
+  "sources": [
+   "human"
+  ]
+ },
+ "lin_blind": {
+  "declared_in_code": true,
+  "description": "Lin et al.'s GPT-4 blind translation of the same Bavarian Wikipedia; grounding is the only difference",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 106211,
+    "pivot_words": 822812
+   }
+  },
+  "sources": [
+   "lin_blind"
+  ]
+ },
+ "ours": {
+  "declared_in_code": true,
+  "description": "the headline arm",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "als-de",
+   "als-en",
+   "bar-de",
+   "bar-en",
+   "frr-de",
+   "frr-en",
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 255130,
+    "pivot_words": 3442272
+   },
+   "als-en": {
+    "pairs": 257240,
+    "pivot_words": 3670755
+   },
+   "bar-de": {
+    "pairs": 104418,
+    "pivot_words": 1267933
+   },
+   "bar-en": {
+    "pairs": 105419,
+    "pivot_words": 1363239
+   },
+   "frr-de": {
+    "pairs": 60975,
+    "pivot_words": 510742
+   },
+   "frr-en": {
+    "pairs": 61222,
+    "pivot_words": 539255
+   },
+   "glk-en": {
+    "pairs": 9645,
+    "pivot_words": 144287
+   },
+   "glk-fa": {
+    "pairs": 9629,
+    "pivot_words": 142217
+   },
+   "mzn-en": {
+    "pairs": 32710,
+    "pivot_words": 470275
+   },
+   "mzn-fa": {
+    "pairs": 32671,
+    "pivot_words": 476220
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_filtered": {
+  "declared_in_code": true,
+  "description": "ours, dropping documents our own checks flag; tests whether the published quality metrics predict training value",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 250654,
+    "pivot_words": 3399631
+   },
+   "als-en": {
+    "pairs": 254060,
+    "pivot_words": 3638232
+   },
+   "bar-de": {
+    "pairs": 100530,
+    "pivot_words": 1240996
+   },
+   "bar-en": {
+    "pairs": 102549,
+    "pivot_words": 1342661
+   },
+   "frr-de": {
+    "pairs": 44392,
+    "pivot_words": 447915
+   },
+   "frr-en": {
+    "pairs": 44459,
+    "pivot_words": 475694
+   },
+   "glk-en": {
+    "pairs": 9544,
+    "pivot_words": 143431
+   },
+   "glk-fa": {
+    "pairs": 8658,
+    "pivot_words": 132730
+   },
+   "mzn-en": {
+    "pairs": 31606,
+    "pivot_words": 462737
+   },
+   "mzn-fa": {
+    "pairs": 23708,
+    "pivot_words": 385209
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_all": {
+  "declared_in_code": true,
+  "description": "ours at the size of everything already available, so the comparison is not simply a comparison of corpus sizes",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_all",
+  "scored_for_pairs": [
+   "als-en",
+   "bar-de",
+   "bar-en",
+   "frr-en",
+   "glk-en",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 333
+   },
+   "als-en": {
+    "pairs": 108549,
+    "pivot_words": 1551159
+   },
+   "bar-de": {
+    "pairs": 56409,
+    "pivot_words": 684432
+   },
+   "bar-en": {
+    "pairs": 105419,
+    "pivot_words": 1363239
+   },
+   "frr-de": {
+    "pairs": 123,
+    "pivot_words": 972
+   },
+   "frr-en": {
+    "pairs": 4588,
+    "pivot_words": 40964
+   },
+   "glk-en": {
+    "pairs": 4088,
+    "pivot_words": 60869
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 8522
+   },
+   "mzn-en": {
+    "pairs": 3026,
+    "pivot_words": 45076
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 40530
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_finetranslations": {
+  "declared_in_code": true,
+  "description": "ours at FineTranslations's size",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_finetranslations",
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 108540,
+    "pivot_words": 1550991
+   },
+   "bar-en": {
+    "pairs": 62681,
+    "pivot_words": 810510
+   },
+   "glk-en": {
+    "pairs": 3024,
+    "pivot_words": 45344
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_tatoeba": {
+  "declared_in_code": true,
+  "description": "ours at Tatoeba's size",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_tatoeba",
+  "scored_for_pairs": [],
+  "size_by_pair": {
+   "bar-de": {
+    "pairs": 14,
+    "pivot_words": 138
+   },
+   "bar-en": {
+    "pairs": 19,
+    "pivot_words": 371
+   },
+   "frr-de": {
+    "pairs": 117,
+    "pivot_words": 880
+   },
+   "frr-en": {
+    "pairs": 2,
+    "pivot_words": 24
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_translatewiki": {
+  "declared_in_code": true,
+  "description": "ours at translatewiki's size",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_translatewiki",
+  "scored_for_pairs": [
+   "bar-en",
+   "frr-en",
+   "glk-en",
+   "mzn-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 5,
+    "pivot_words": 80
+   },
+   "bar-en": {
+    "pairs": 2535,
+    "pivot_words": 33249
+   },
+   "frr-en": {
+    "pairs": 4582,
+    "pivot_words": 40913
+   },
+   "glk-en": {
+    "pairs": 982,
+    "pivot_words": 14586
+   },
+   "mzn-en": {
+    "pairs": 2388,
+    "pivot_words": 36091
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_wikimatrix": {
+  "declared_in_code": true,
+  "description": "ours at WikiMatrix's size",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_wikimatrix",
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-de": {
+    "pairs": 41943,
+    "pivot_words": 512732
+   },
+   "bar-en": {
+    "pairs": 16980,
+    "pivot_words": 222031
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_wikimedia": {
+  "declared_in_code": true,
+  "description": "ours at wikimedia's size",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_wikimedia",
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 333
+   },
+   "als-en": {
+    "pairs": 4,
+    "pivot_words": 69
+   },
+   "bar-de": {
+    "pairs": 3077,
+    "pivot_words": 39122
+   },
+   "bar-en": {
+    "pairs": 1413,
+    "pivot_words": 18146
+   },
+   "frr-de": {
+    "pairs": 6,
+    "pivot_words": 34
+   },
+   "frr-en": {
+    "pairs": 4,
+    "pivot_words": 30
+   },
+   "glk-en": {
+    "pairs": 82,
+    "pivot_words": 920
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 8522
+   },
+   "mzn-en": {
+    "pairs": 638,
+    "pivot_words": 9592
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 40530
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_baseline_xlent": {
+  "declared_in_code": true,
+  "description": "ours at XLEnt's size",
+  "match_axis": "pair_count",
+  "matched_against": "baseline_xlent",
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-de": {
+    "pairs": 11375,
+    "pivot_words": 140733
+   },
+   "bar-en": {
+    "pairs": 24332,
+    "pivot_words": 316875
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_finetrans": {
+  "declared_in_code": true,
+  "description": "ours cut to the cleaned FineTranslations size: grounded against blind at web scale, equal count",
+  "match_axis": "pair_count",
+  "matched_against": "finetrans_clean",
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 76523,
+    "pivot_words": 1096017
+   },
+   "bar-en": {
+    "pairs": 31569,
+    "pivot_words": 412227
+   },
+   "glk-en": {
+    "pairs": 2011,
+    "pivot_words": 30124
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_finetrans_nonwiki": {
+  "declared_in_code": true,
+  "description": "ours at the size of the non-Wikipedia half, so the two halves are each read against an equal-sized slice of ours",
+  "match_axis": "pair_count",
+  "matched_against": "finetrans_nonwiki",
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 71372,
+    "pivot_words": 1022767
+   },
+   "bar-en": {
+    "pairs": 46021,
+    "pivot_words": 599991
+   },
+   "glk-en": {
+    "pairs": 2464,
+    "pivot_words": 36152
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_finetrans_wiki": {
+  "declared_in_code": true,
+  "description": "ours at the size of the Wikipedia half, the like-for-like comparison on domain and count",
+  "match_axis": "pair_count",
+  "matched_against": "finetrans_wiki",
+  "scored_for_pairs": [
+   "als-en",
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-en": {
+    "pairs": 37168,
+    "pivot_words": 532490
+   },
+   "bar-en": {
+    "pairs": 16660,
+    "pivot_words": 217898
+   },
+   "glk-en": {
+    "pairs": 560,
+    "pivot_words": 8138
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_gga": {
+  "declared_in_code": true,
+  "description": "ours at the same 20k budget as every arm of that comparison",
+  "match_axis": "pair_count",
+  "matched_against": "gga_blind",
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 19997,
+    "pivot_words": 261109
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_human": {
+  "declared_in_code": true,
+  "description": "ours cut to PARME's size: model-generated against human-translated at equal count",
+  "match_axis": "pair_count",
+  "matched_against": "human",
+  "scored_for_pairs": [
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "glk-en": {
+    "pairs": 3420,
+    "pivot_words": 51396
+   },
+   "glk-fa": {
+    "pairs": 3420,
+    "pivot_words": 50781
+   },
+   "mzn-en": {
+    "pairs": 2344,
+    "pivot_words": 35333
+   },
+   "mzn-fa": {
+    "pairs": 2345,
+    "pivot_words": 35979
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_lin": {
+  "declared_in_code": true,
+  "description": "ours cut to Lin et al.'s size: grounded against blind at equal count, from the same source corpus",
+  "match_axis": "pair_count",
+  "matched_against": "lin_blind",
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 105419,
+    "pivot_words": 1363239
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_matched_public": {
+  "declared_in_code": true,
+  "description": "ours cut to the public corpus's size, so a win cannot be explained by volume",
+  "match_axis": "pair_count",
+  "matched_against": "public_prose",
+  "scored_for_pairs": [
+   "bar-de"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 333
+   },
+   "als-en": {
+    "pairs": 4,
+    "pivot_words": 69
+   },
+   "bar-de": {
+    "pairs": 45034,
+    "pivot_words": 549447
+   },
+   "bar-en": {
+    "pairs": 18412,
+    "pivot_words": 240935
+   },
+   "frr-de": {
+    "pairs": 123,
+    "pivot_words": 972
+   },
+   "frr-en": {
+    "pairs": 6,
+    "pivot_words": 36
+   },
+   "glk-en": {
+    "pairs": 82,
+    "pivot_words": 920
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 8522
+   },
+   "mzn-en": {
+    "pairs": 638,
+    "pivot_words": 9592
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 40530
+   }
+  },
+  "sources": [
+   "ours"
+  ]
+ },
+ "ours_multilingual": {
+  "declared_in_code": true,
+  "description": "one model over every language sharing a pivot and a script: glk with mzn, bar with als and frr. The rivals are single-language, so again only we can run it",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en",
+   "frr-de",
+   "frr-en",
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 418912,
+    "pivot_words": 5218632
+   },
+   "als-en": {
+    "pairs": 422173,
+    "pivot_words": 5570689
+   },
+   "bar-de": {
+    "pairs": 418913,
+    "pivot_words": 5218603
+   },
+   "bar-en": {
+    "pairs": 422172,
+    "pivot_words": 5570674
+   },
+   "frr-de": {
+    "pairs": 418913,
+    "pivot_words": 5218625
+   },
+   "frr-en": {
+    "pairs": 422174,
+    "pivot_words": 5570681
+   },
+   "glk-en": {
+    "pairs": 42256,
+    "pivot_words": 614388
+   },
+   "glk-fa": {
+    "pairs": 42200,
+    "pivot_words": 618256
+   },
+   "mzn-en": {
+    "pairs": 42256,
+    "pivot_words": 614390
+   },
+   "mzn-fa": {
+    "pairs": 42200,
+    "pivot_words": 618259
+   }
+  },
+  "sources": []
+ },
+ "ours_multipivot": {
+  "declared_in_code": true,
+  "description": "one model over both of a language's pivots. Every rival corpus covers a single pivot, so this comparison is only available to us",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "als-de",
+   "als-en",
+   "bar-de",
+   "bar-en",
+   "frr-de",
+   "frr-en",
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 508036,
+    "pivot_words": 7101520
+   },
+   "als-en": {
+    "pairs": 508034,
+    "pivot_words": 7101438
+   },
+   "bar-de": {
+    "pairs": 206799,
+    "pivot_words": 2623939
+   },
+   "bar-en": {
+    "pairs": 206799,
+    "pivot_words": 2623912
+   },
+   "frr-de": {
+    "pairs": 104976,
+    "pivot_words": 984822
+   },
+   "frr-en": {
+    "pairs": 104976,
+    "pivot_words": 984807
+   },
+   "glk-en": {
+    "pairs": 19169,
+    "pivot_words": 286392
+   },
+   "glk-fa": {
+    "pairs": 19170,
+    "pivot_words": 286393
+   },
+   "mzn-en": {
+    "pairs": 64415,
+    "pivot_words": 945360
+   },
+   "mzn-fa": {
+    "pairs": 64415,
+    "pivot_words": 945359
+   }
+  },
+  "sources": []
+ },
+ "ours_plus_bt": {
+  "declared_in_code": true,
+  "description": "ours plus back-translated monolingual Wikipedia. Aimed at the measured weak side -- generating the low-resource language -- where the target is real human text rather than model output",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en",
+   "glk-fa"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 155418,
+    "pivot_words": 2159231
+   },
+   "glk-en": {
+    "pairs": 30157,
+    "pivot_words": 561345
+   },
+   "glk-fa": {
+    "pairs": 30145,
+    "pivot_words": 550085
+   }
+  },
+  "sources": []
+ },
+ "ours_plus_finetrans": {
+  "declared_in_code": true,
+  "description": "does grounded data still add on top of the large blind corpus a practitioner already has",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 255130,
+    "pivot_words": 3442272
+   },
+   "als-en": {
+    "pairs": 333763,
+    "pivot_words": 18170637
+   },
+   "bar-de": {
+    "pairs": 104418,
+    "pivot_words": 1267933
+   },
+   "bar-en": {
+    "pairs": 136988,
+    "pivot_words": 7005827
+   },
+   "frr-de": {
+    "pairs": 60975,
+    "pivot_words": 510742
+   },
+   "frr-en": {
+    "pairs": 61222,
+    "pivot_words": 539255
+   },
+   "glk-en": {
+    "pairs": 11656,
+    "pivot_words": 527372
+   },
+   "glk-fa": {
+    "pairs": 9629,
+    "pivot_words": 142217
+   },
+   "mzn-en": {
+    "pairs": 32710,
+    "pivot_words": 470275
+   },
+   "mzn-fa": {
+    "pairs": 32671,
+    "pivot_words": 476220
+   }
+  },
+  "sources": [
+   "ours",
+   "finetrans_clean"
+  ]
+ },
+ "ours_plus_human": {
+  "declared_in_code": true,
+  "description": "does ours still add on top of human data",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "glk-en",
+   "glk-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 255130,
+    "pivot_words": 3442272
+   },
+   "als-en": {
+    "pairs": 257240,
+    "pivot_words": 3670755
+   },
+   "bar-de": {
+    "pairs": 104418,
+    "pivot_words": 1267933
+   },
+   "bar-en": {
+    "pairs": 105419,
+    "pivot_words": 1363239
+   },
+   "frr-de": {
+    "pairs": 60975,
+    "pivot_words": 510742
+   },
+   "frr-en": {
+    "pairs": 61222,
+    "pivot_words": 539255
+   },
+   "glk-en": {
+    "pairs": 13065,
+    "pivot_words": 183164
+   },
+   "glk-fa": {
+    "pairs": 13049,
+    "pivot_words": 186170
+   },
+   "mzn-en": {
+    "pairs": 35054,
+    "pivot_words": 493096
+   },
+   "mzn-fa": {
+    "pairs": 35016,
+    "pivot_words": 500796
+   }
+  },
+  "sources": [
+   "ours",
+   "human"
+  ]
+ },
+ "ours_plus_public": {
+  "declared_in_code": true,
+  "description": "what a practitioner would actually do",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 255162,
+    "pivot_words": 3442817
+   },
+   "als-en": {
+    "pairs": 257249,
+    "pivot_words": 3670926
+   },
+   "bar-de": {
+    "pairs": 160827,
+    "pivot_words": 1931991
+   },
+   "bar-en": {
+    "pairs": 150698,
+    "pivot_words": 1638921
+   },
+   "frr-de": {
+    "pairs": 61098,
+    "pivot_words": 511516
+   },
+   "frr-en": {
+    "pairs": 65810,
+    "pivot_words": 571248
+   },
+   "glk-en": {
+    "pairs": 10709,
+    "pivot_words": 153317
+   },
+   "glk-fa": {
+    "pairs": 10222,
+    "pivot_words": 172292
+   },
+   "mzn-en": {
+    "pairs": 35736,
+    "pivot_words": 508703
+   },
+   "mzn-fa": {
+    "pairs": 35298,
+    "pivot_words": 583081
+   }
+  },
+  "sources": [
+   "ours",
+   "public"
+  ]
+ },
+ "ours_scale_1000": {
+  "declared_in_code": false,
+  "description": null,
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 1000,
+    "pivot_words": 14046
+   },
+   "als-en": {
+    "pairs": 1000,
+    "pivot_words": 14230
+   },
+   "bar-de": {
+    "pairs": 1000,
+    "pivot_words": 12806
+   },
+   "bar-en": {
+    "pairs": 1000,
+    "pivot_words": 12814
+   },
+   "frr-de": {
+    "pairs": 1000,
+    "pivot_words": 7616
+   },
+   "frr-en": {
+    "pairs": 1000,
+    "pivot_words": 9327
+   },
+   "glk-en": {
+    "pairs": 1000,
+    "pivot_words": 14838
+   },
+   "glk-fa": {
+    "pairs": 1000,
+    "pivot_words": 14567
+   },
+   "mzn-en": {
+    "pairs": 1000,
+    "pivot_words": 15291
+   },
+   "mzn-fa": {
+    "pairs": 1000,
+    "pivot_words": 16059
+   }
+  },
+  "sources": null
+ },
+ "ours_scale_20000": {
+  "declared_in_code": false,
+  "description": null,
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 20000,
+    "pivot_words": 273499
+   },
+   "als-en": {
+    "pairs": 20000,
+    "pivot_words": 283891
+   },
+   "bar-de": {
+    "pairs": 20000,
+    "pivot_words": 245791
+   },
+   "bar-en": {
+    "pairs": 20000,
+    "pivot_words": 261168
+   },
+   "frr-de": {
+    "pairs": 20000,
+    "pivot_words": 167350
+   },
+   "frr-en": {
+    "pairs": 20000,
+    "pivot_words": 176783
+   },
+   "mzn-en": {
+    "pairs": 20000,
+    "pivot_words": 284398
+   },
+   "mzn-fa": {
+    "pairs": 20000,
+    "pivot_words": 294093
+   }
+  },
+  "sources": null
+ },
+ "ours_scale_5000": {
+  "declared_in_code": false,
+  "description": null,
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 5000,
+    "pivot_words": 68495
+   },
+   "als-en": {
+    "pairs": 5000,
+    "pivot_words": 71466
+   },
+   "bar-de": {
+    "pairs": 5000,
+    "pivot_words": 61823
+   },
+   "bar-en": {
+    "pairs": 5000,
+    "pivot_words": 65459
+   },
+   "frr-de": {
+    "pairs": 5000,
+    "pivot_words": 42311
+   },
+   "frr-en": {
+    "pairs": 5000,
+    "pivot_words": 44708
+   },
+   "glk-en": {
+    "pairs": 5000,
+    "pivot_words": 74233
+   },
+   "glk-fa": {
+    "pairs": 5000,
+    "pivot_words": 72956
+   },
+   "mzn-en": {
+    "pairs": 5000,
+    "pivot_words": 71417
+   },
+   "mzn-fa": {
+    "pairs": 5000,
+    "pivot_words": 74695
+   }
+  },
+  "sources": null
+ },
+ "ours_scale_all": {
+  "declared_in_code": false,
+  "description": null,
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en",
+   "glk-en"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 255130,
+    "pivot_words": 3442272
+   },
+   "als-en": {
+    "pairs": 257240,
+    "pivot_words": 3670755
+   },
+   "bar-de": {
+    "pairs": 104418,
+    "pivot_words": 1267933
+   },
+   "bar-en": {
+    "pairs": 105419,
+    "pivot_words": 1363239
+   },
+   "frr-de": {
+    "pairs": 60975,
+    "pivot_words": 510742
+   },
+   "frr-en": {
+    "pairs": 61222,
+    "pivot_words": 539255
+   },
+   "glk-en": {
+    "pairs": 9645,
+    "pivot_words": 144287
+   },
+   "glk-fa": {
+    "pairs": 9629,
+    "pivot_words": 142217
+   },
+   "mzn-en": {
+    "pairs": 32710,
+    "pivot_words": 470275
+   },
+   "mzn-fa": {
+    "pairs": 32671,
+    "pivot_words": 476220
+   }
+  },
+  "sources": null
+ },
+ "paired_gga": {
+  "declared_in_code": true,
+  "description": "the shared Bavarian sentences as her pipeline translated them (Gemma)",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 5621,
+    "pivot_words": 96716
+   }
+  },
+  "sources": [
+   "paired_gga"
+  ]
+ },
+ "paired_ours": {
+  "declared_in_code": true,
+  "description": "the same sentences as ours translated them (astra); the only difference from paired_gga is the translator",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-en"
+  ],
+  "size_by_pair": {
+   "bar-en": {
+    "pairs": 5621,
+    "pivot_words": 88521
+   }
+  },
+  "sources": [
+   "paired_ours"
+  ]
+ },
+ "public": {
+  "declared_in_code": true,
+  "description": "existing public data as-is -- for Bavarian that is mostly WikiMatrix mining and XLEnt entity lists",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en",
+   "frr-de",
+   "frr-en",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 545
+   },
+   "als-en": {
+    "pairs": 9,
+    "pivot_words": 171
+   },
+   "bar-de": {
+    "pairs": 56409,
+    "pivot_words": 664058
+   },
+   "bar-en": {
+    "pairs": 45279,
+    "pivot_words": 275682
+   },
+   "frr-de": {
+    "pairs": 123,
+    "pivot_words": 774
+   },
+   "frr-en": {
+    "pairs": 4588,
+    "pivot_words": 31993
+   },
+   "glk-en": {
+    "pairs": 1064,
+    "pivot_words": 9030
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 30075
+   },
+   "mzn-en": {
+    "pairs": 3026,
+    "pivot_words": 38428
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 106861
+   }
+  },
+  "sources": [
+   "public"
+  ]
+ },
+ "public_prose": {
+  "declared_in_code": true,
+  "description": "the same corpus with entity lists and UI strings removed, which is the fair version of the public baseline",
+  "match_axis": null,
+  "matched_against": null,
+  "scored_for_pairs": [
+   "bar-de",
+   "bar-en",
+   "frr-de",
+   "frr-en",
+   "glk-en",
+   "glk-fa",
+   "mzn-en",
+   "mzn-fa"
+  ],
+  "size_by_pair": {
+   "als-de": {
+    "pairs": 32,
+    "pivot_words": 545
+   },
+   "als-en": {
+    "pairs": 4,
+    "pivot_words": 91
+   },
+   "bar-de": {
+    "pairs": 45034,
+    "pivot_words": 645541
+   },
+   "bar-en": {
+    "pairs": 18412,
+    "pivot_words": 207671
+   },
+   "frr-de": {
+    "pairs": 123,
+    "pivot_words": 774
+   },
+   "frr-en": {
+    "pairs": 6,
+    "pivot_words": 76
+   },
+   "glk-en": {
+    "pairs": 82,
+    "pivot_words": 5351
+   },
+   "glk-fa": {
+    "pairs": 593,
+    "pivot_words": 30075
+   },
+   "mzn-en": {
+    "pairs": 638,
+    "pivot_words": 26197
+   },
+   "mzn-fa": {
+    "pairs": 2627,
+    "pivot_words": 106861
+   }
+  },
+  "sources": [
+   "public"
+  ]
+ }
+}

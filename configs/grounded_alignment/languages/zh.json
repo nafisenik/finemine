@@ -1,0 +1,17 @@
+{
+ "code": "zh",
+ "name": "Chinese",
+ "autonym": "中文",
+ "glottolog_name": "Mandarin Chinese",
+ "family": "Sino-Tibetan",
+ "script": "Han (Simplified)",
+ "script_names": [
+  "CJK"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Simplified Han characters with full-width punctuation ，。、：；（）“”.",
+  "No spaces between characters."
+ ]
+}

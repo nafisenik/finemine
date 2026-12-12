@@ -1,0 +1,27 @@
+{
+ "code": "sco",
+ "name": "Scots",
+ "autonym": "Scots",
+ "glottolog_name": "Scots",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Scots has several orthographic traditions and no single standard.",
+  "Scots is a language, not misspelt English. Do not regularise its spelling toward English."
+ ],
+ "target_languages": [
+  "en",
+  "de"
+ ],
+ "evidence_languages": [
+  "en",
+  "de",
+  "it",
+  "af"
+ ]
+}

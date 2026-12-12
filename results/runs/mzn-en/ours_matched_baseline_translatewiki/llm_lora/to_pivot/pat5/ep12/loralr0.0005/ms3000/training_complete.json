@@ -1,0 +1,28 @@
+{
+ "dev": {
+  "evaluations": 6,
+  "best_eval_loss": 4.570244312286377,
+  "best_eval_chrf2pp": 17.328914925432187,
+  "final_eval_loss": 7.597980499267578
+ },
+ "base": "Qwen/Qwen3-4B",
+ "model": "llm_lora",
+ "direction": "to_pivot",
+ "trained_directions": [
+  "to_pivot"
+ ],
+ "adapter": "lora",
+ "train_pairs": 2388,
+ "epochs": 12.0,
+ "learning_rate": 0.0005,
+ "lora_learning_rate": 0.0005,
+ "lora_rank": 16,
+ "select_on": "loss",
+ "gradient_checkpointing": false,
+ "patience": 5,
+ "seed": 42,
+ "seconds": 3697.7,
+ "train_loss": 0.17057253713409107,
+ "gpu": "NVIDIA H200 NVL",
+ "cuda_visible_devices": "1"
+}

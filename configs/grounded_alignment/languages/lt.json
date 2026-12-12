@@ -1,0 +1,16 @@
+{
+ "code": "lt",
+ "name": "Lithuanian",
+ "autonym": "lietuvių",
+ "glottolog_name": "Lithuanian",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Lithuanian alphabet with ą č ę ė į š ų ū ž. Quotation marks „…“, decimal comma."
+ ]
+}

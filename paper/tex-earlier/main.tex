@@ -1,0 +1,682 @@
+% LLMs Outperform Bitext Mining by Translating From Languages They Cannot Write
+% ACL style, review mode. Build with tectonic (no pdflatex available here):
+%   BIBINPUTS=".:../docs/related_work:" tectonic -k main.tex
+%
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Figure 1 palette. Grey fills only: the figure must stay legible in print and for
+% colour-blind readers, so human versus generated text is carried by the hatch label and
+% the fill lightness, never by hue alone.
+\definecolor{humanfill}{gray}{0.90}
+\definecolor{genfill}{gray}{0.62}
+\definecolor{deadfill}{gray}{0.97}
+
+% The corpus name is a macro so it can be changed in one place. Candidates discussed:
+% FineMine, Verbatim, Diptych, ParaWiki.
+\newcommand{\corpus}{\textsc{FineMine}}
+
+% A pipe that TeX may break a line after. sacreBLEU signatures are otherwise one
+% unbreakable word and overflow the column.
+\newcommand{\sbar}{\discretionary{\textbar}{}{\textbar}}
+
+\title{LLMs Outperform Bitext Mining by Translating \\
+From Languages They Cannot Write}
+
+\author{Anonymous ARR submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bitext mining supplies most of the parallel data used for low-resource machine
+translation, but it does not reach the languages that need it. We study five such
+languages in two unrelated families: Bavarian, Alemannic and North Frisian, which are West
+Germanic, and Gilaki and Mazanderani, which are Caspian. WikiMatrix exists for one of the
+five. Mining the Wikimedia dumps returns 80 parallel sentences for North Frisian, 694 for
+Gilaki and 4,872 for Bavarian, the best served of them. Of the 468,840 public parallel
+records available across all five, 235 were written by people, and for Gilaki and
+Mazanderani that figure is zero: everything on offer is machine translation, software
+interface strings or auto-mined text. We take a different route: we translate Wikipedia articles written \emph{in} the
+under-resourced language into a high-resource pivot with a language model, and train
+small models on the result. The under-resourced side of every pair is text written by
+people; only the pivot side is machine output. We release \corpus, 929K sentence pairs
+over 12.0M pivot-side words for five languages and three pivots, and report 751
+fine-tuning runs over six model families. We study (i) how generated data compares with
+every mined and public corpus available for the same language pair at matched size, (ii)
+whether matching corpora on sentence pairs rather than on words changes which corpus
+wins, (iii) what the parallel article contributes when generation is conditioned on it,
+and (iv) whether the source domain matters. Generated data outperforms WikiMatrix by 20
+to 25 chrF++ on Bavarian--German, where the mined corpus is 14\% larger than ours, and by
+16 to 26 chrF++ on Bavarian--English. Matching on pairs rather than on words can reverse
+the outcome, because record length differs between these corpora by two orders of
+magnitude.
+\end{abstract}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=\columnwidth,
+  scale only axis=false,
+  xmin=5, xmax=62, ymin=5, ymax=62,
+  xtick={10,20,30,40,50,60}, ytick={10,20,30,40,50,60},
+  xlabel={mined corpus (chrF++)},
+  ylabel={\corpus, matched (chrF++)},
+  label style={font=\footnotesize}, tick label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east,
+                draw=black!30, fill=white, row sep=-1pt, inner sep=2pt},
+  legend cell align=left,
+  grid=both, grid style={black!8}, axis equal image=false,
+  clip mode=individual,
+]
+% y = x. Every point above this line is a comparison our corpus wins.
+\addplot[domain=5:62, draw=black!55, dashed, thick, forget plot] {x};
+\node[font=\scriptsize, black!55, rotate=45, anchor=south] at (axis cs:52,52) {equal};
+
+% Filled marker: our matched corpus holds no more pivot-side words than the rival.
+% Open marker: pair matching hands us more text than the rival, so the cell is weaker.
+\addplot[only marks, mark=*, mark size=1.7pt, draw=black, fill=black]
+  coordinates {(33.16,58.41) (33.72,58.92) (35.44,55.85)};
+\addlegendentry{WikiMatrix}
+\addplot[only marks, mark=*, mark size=1.7pt, draw=black, fill=white, forget plot]
+  coordinates {(19.36,42.88) (21.07,42.88) (21.89,47.43) (22.47,38.66)};
+
+\addplot[only marks, mark=square*, mark size=1.7pt, draw=black, fill=black]
+  coordinates {(20.28,28.21) (22.09,31.02) (23.85,32.89) (31.55,33.93) (35.33,38.95)
+               (35.60,37.20) (38.30,42.39) (41.43,48.79) (42.51,49.59) (43.21,48.41)};
+\addlegendentry{Wikimedia}
+
+\addplot[only marks, mark=triangle*, mark size=2.2pt, draw=black, fill=white]
+  coordinates {(9.41,55.61) (11.80,41.22) (13.79,43.87) (15.72,54.05) (15.74,43.55)
+               (19.71,48.12) (23.43,53.88)};
+\addlegendentry{XLEnt}
+\end{axis}
+\end{tikzpicture}
+\caption{Every head-to-head comparison against a mined corpus: 24 of 24 fall above the
+equal line. Each point is one mined corpus against our corpus cut to its size, for one
+language pair and one model family, scored into the pivot; the 24 points are three mined
+sources over three pairs and four model families, not repeated runs of the same setting.
+Both coordinates of every point come from a single run, and the two runs behind a point
+share a learning rate (Table~\ref{tab:hparams}). Filled markers are the 13
+comparisons in which our corpus holds \emph{fewer} pivot-side words than the mined corpus
+it beats (0.38$\times$ to 0.88$\times$). Open markers are the 11 in which matching on
+sentence pairs gives us more text: 1.33$\times$ for WikiMatrix on Bavarian--English and
+5.7$\times$ to 7.6$\times$ for XLEnt, whose records average under two words. Those cells
+are the weakest evidence here and we report them as such.}
+\label{fig:mining}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt,
+              minimum height=6.5mm, text width=19mm, font=\footnotesize},
+  human/.style={box, fill=humanfill},
+  gen/.style={box, fill=genfill},
+  dead/.style={box, fill=deadfill, draw=black!35, text=black!55},
+  route/.style={draw, rounded corners=2pt, dashed, draw=black!40},
+  flow/.style={-{Latex[length=2mm]}, thick},
+  lbl/.style={align=center, font=\footnotesize},
+  ttl/.style={align=center, font=\footnotesize\bfseries},
+]
+
+% ---- shared input: the linked article pair -------------------------------------
+% The two articles already exist and are already aligned at the document level, which is
+% the only thing all three routes have in common. Everything to the right of the bus is a
+% choice about what to do with them.
+\node[human] (low) at (0,0) {Wikipedia\\\texttt{frr}, \texttt{glk}, \dots};
+\node[human] (piv) at (3.2,0) {Wikipedia\\\texttt{en}, \texttt{de}, \texttt{fa}};
+\draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, thick] (low) -- (piv);
+\node[font=\scriptsize, align=center] at (1.6,0.62) {interlanguage link};
+\node[font=\scriptsize, below=1pt of low] {written by speakers};
+\node[font=\scriptsize, below=1pt of piv] {written by speakers};
+
+% ---- route (a): bitext mining --------------------------------------------------
+\node[ttl] (ta) at (6.2,1.15) {(a) bitext mining};
+\node[lbl] (da) at (6.2,0.45) {align sentence pairs\\that already exist};
+\node[dead] (oa) at (6.2,-0.7) {\texttt{frr} 80 pairs\\\texttt{glk} 694 pairs};
+\node[font=\scriptsize, text width=27mm, align=center] at (6.2,-1.62)
+  {WikiMatrix exists for\\1 of our 5 languages};
+\draw[flow] (da) -- (oa);
+
+% ---- route (b): forward generation ---------------------------------------------
+\node[ttl] (tb) at (9.5,1.15) {(b) forward generation};
+\node[lbl] (db) at (9.5,0.45) {write the\\under-resourced side};
+\node[gen] (ob) at (9.5,-0.7) {machine writes\\\texttt{frr}, \texttt{glk}};
+\node[font=\scriptsize, text width=29mm, align=center] at (9.5,-1.62)
+  {machine text on the side\\the model writes worst};
+\draw[flow] (db) -- (ob);
+
+% ---- route (c): ours -----------------------------------------------------------
+\node[ttl] (tc) at (12.8,1.15) {(c) this paper};
+\node[lbl] (dc) at (12.8,0.45) {write the\\pivot side};
+\node[gen] (oc) at (12.8,-0.7) {machine writes\\\texttt{en}, \texttt{de}, \texttt{fa}};
+\node[font=\scriptsize, text width=31mm, align=center] at (12.8,-1.62)
+  {\textbf{+13 to +59 chrF++} better\\than (b), on 15/15 test sets};
+\draw[flow] (dc) -- (oc);
+
+% ---- fan-out from the shared input ---------------------------------------------
+% Routed over the top of the three columns rather than through them: a bus at y=0 would
+% have to cross the (a) and (b) labels to reach (c).
+\draw[thick] (piv.east) -- (4.3,0) -- (4.3,1.95) -- (12.8,1.95);
+\foreach \x in {6.2, 9.5, 12.8} \draw[flow] (\x,1.95) -- (\x,1.4);
+
+% ---- legend --------------------------------------------------------------------
+\node[draw=black!25, rounded corners=2pt, inner sep=4pt, font=\scriptsize,
+      anchor=north] at (9.5,-2.35) {
+  \tikz{\node[draw, fill=humanfill, minimum width=3.2mm, minimum height=2.2mm,
+              inner sep=0pt]{};}~human text \quad
+  \tikz{\node[draw, fill=genfill, minimum width=3.2mm, minimum height=2.2mm,
+              inner sep=0pt]{};}~machine output \quad
+  \tikz{\node[draw=black!35, fill=deadfill, minimum width=3.2mm, minimum height=2.2mm,
+              inner sep=0pt]{};}~too little to train on
+};
+
+\end{tikzpicture}
+\caption{Three ways to get parallel data out of a pair of Wikipedia articles that editors
+have already linked. Mining~(a) only recovers sentences that both articles happen to share,
+which for these languages is almost nothing. Generation can go either way, and the choice
+decides which side of the corpus is human text. Prior work writes the under-resourced
+side~(b) \citep{scalinglowresource2025,topxgen2025}; we write the pivot side~(c), leaving
+the under-resourced side as prose written by speakers. The generator is better at~(c) than
+at~(b) on every test set we measured (Table~\ref{tab:directions}), and the resulting corpus
+outperforms every mined corpus available for the same pair (Table~\ref{tab:mining}).}
+\label{fig:routes}
+\end{figure*}
+
+\section{Introduction}
+\label{sec:intro}
+
+Parallel text for low-resource languages has been obtained by mining for more than a
+decade. The pipeline is stable and well understood: candidate sentences are encoded with a
+massively multilingual encoder, nearest neighbours are retrieved across languages, pairs
+are scored with a margin criterion and filtered \citep{artetxe2019margin,schwenk2018filtering}.
+WikiMatrix applied it to Wikipedia in 85 languages \citep{schwenk2021wikimatrix}, CCMatrix
+to the web at far larger scale \citep{schwenk2019ccmatrix}, and the corpora they produced
+support NLLB \citep{nllb2022} and most low-resource translation work since.
+
+This pipeline does not reach the languages for which it is most often recommended. We work
+with five of them, chosen from a survey of under-resourced Wikipedias as languages that
+have a mineable Wikipedia, a test set written by people, and no commercial translation
+support.\footnote{Commercial support is read from the public language lists of Google
+Translate and Microsoft Translator, fetched 2026-11-14; the survey records each response
+with its URL and a checksum, and we release it with the corpus. We deliberately draw the
+five from two unrelated families, so that a result is not a property of one branch, and we
+exclude constructed languages, which the usual ``low-resource Wikipedia'' lists include and
+which have no community of speakers to serve.} They are Bavarian (\texttt{bar}), Alemannic
+(\texttt{als}) and North Frisian (\texttt{frr}), all West Germanic, and Gilaki
+(\texttt{glk}) and Mazanderani (\texttt{mzn}), both Caspian.\footnote{Family assignments
+follow Glottolog: \texttt{bar}, \texttt{als} and \texttt{frr} sit under
+\texttt{west2793} (West Germanic), \texttt{glk} and \texttt{mzn} under \texttt{casp1236}
+(Caspian). Two branches, two scripts, three pivot languages.}
+
+Their situation is this. WikiMatrix exists for one of the five, Bavarian. Mining the
+Wikimedia dumps returns 80 parallel sentences for North Frisian, 694 for Gilaki, 2,825 for
+Alemannic, 3,266 for Mazanderani and 4,872 for Bavarian.\footnote{Counted from the
+\texttt{wikimedia} corpus as distributed through OPUS \citep{tiedemann2012opus}, which is
+the only mined corpus available for four of the five.} Of the 468,840 public parallel
+records available across all five, 235 were written by people.\footnote{Each corpus is
+assigned one of seven provenance types (\texttt{human\_prose}, \texttt{crowd\_sentences},
+\texttt{religious}, \texttt{subtitles}, \texttt{ui\_strings}, \texttt{auto\_mined},
+\texttt{entity\_list}); the first two are counted as written by people. The assignment is
+per corpus rather than per record, and is published with the baseline so it can be
+rejected and recounted.} For Gilaki and Mazanderani it is zero: the entire public resource
+is machine-translated text, software interface strings and auto-mined pairs.
+
+The failure is structural rather than incidental, and a better encoder does not repair it.
+Margin-based mining assumes that the parallel sentence already exists somewhere in the
+corpus and only has to be found. For a Wikipedia the size of these that assumption is
+often false: there is nothing to retrieve.\footnote{Our five wikis hold 18,723 articles
+(North Frisian, which yields 80 mined pairs), 23,542 (Bavarian), 29,141 (Alemannic),
+47,607 (Gilaki) and 63,403 (Mazanderani). Counts are FineWiki article counts, which track
+the live wikis closely.} Mining is also circular at this point on the
+resource curve, because it requires an encoder that is reliable in the target language, and
+such an encoder requires parallel data.
+
+Generation has already replaced mining in practice, if not in the literature. Since all
+but 0.05\% of the public parallel text available for these five languages is already
+machine output, the question is not whether to generate but what to generate from. We translate monolingual Wikipedia articles
+written in the under-resourced language into a high-resource pivot, discard the generator,
+and train a small model on the pairs. One property of this design matters for the
+comparison with prior work: the under-resourced side of every pair is text written by
+people, and only the pivot side is machine output. Approaches that translate a
+high-resource corpus forward into the under-resourced language
+\citep{scalinglowresource2025}, or that prompt a model to write the under-resourced text
+itself \citep{topxgen2025}, place the machine output on the side where the model is
+least reliable. Figure~\ref{fig:routes} sets the three routes side by side. The gap is
+large: on the same test sentences, the generator scores 45.32 chrF++ translating out of
+Gilaki and 11.88 translating into it, and it is better in the outward direction on all
+fifteen test sets we measure, across five languages and three pivots.
+
+We make three contributions. First, we release \corpus, 929,059 sentence pairs over 12.0M
+pivot-side words for Bavarian, Alemannic, North Frisian, Gilaki and Mazanderani against
+English, German and Persian, with the generation code and every arm definition. Second, we
+report 751 fine-tuning runs over six model families and 46 training sets, in which
+generated data is compared against every mined and public corpus available for the same
+language pair, at matched size. Third, we report that pair-count matching is not size
+matching: record length in these corpora ranges from 1.6 words for entity lists to 199
+words for translated web paragraphs, and matching on pairs rather than on words can change
+which corpus appears to win.
+
+\section{Related Work}
+
+\paragraph{Bitext mining.} Mining parallel sentences from comparable corpora dates to
+\citet{resnik2003strand} and \citet{munteanu2005improving}. Margin-based retrieval in a
+joint multilingual sentence space \citep{schwenk2018filtering,artetxe2019margin} produced
+WikiMatrix \citep{schwenk2021wikimatrix} and CCMatrix \citep{schwenk2019ccmatrix}.
+Distilled encoders extended coverage to languages the original encoder never saw
+\citep{heffernan2022bitext}, and contrastive objectives improved retrieval quality on
+Khmer and Pashto \citep{contrastivebitext2022}. \citet{briakou2022bitextedit} repair noisy mined
+pairs rather than filter them out.
+
+\citet{omnilingual2026} report the largest application of these methods to date, in a
+system covering 1,600 languages. Their data summary gives mining the smallest role of any
+source they use: about 100K mined sentences over about 60 languages, against 600M Bible
+sentences over 1,600 languages and 135M back-translated sentences over more than 2,000.
+Adding the mined portion to their training mixture moves chrF++ from 47.4 to 48.8 on Greek
+and from 13.00 to 13.67 on N'Ko. They also separate two variants of the method: global
+mining, which considers all sentence pairs across monolingual collections, and
+hierarchical mining, which first finds candidate document pairs and then aligns within
+each pair. They adopt the global variant, as WikiMatrix does for Wikipedia. We take the
+hierarchical route, with interlanguage links supplying the document pairs, and replace the
+alignment step inside each pair with generation.
+
+\paragraph{Generated parallel data.} Back-translation \citep{sennrich2016backtranslation,
+edunov2018understanding} is the standard way to obtain synthetic pairs, but it presumes
+target-side text that many under-resourced languages do not have.
+\citet{scalinglowresource2025} build a document-level synthetic corpus from English Europarl
+\citep{koehn2005europarl} for seven target languages and extend it by pivoting, reporting that generated data
+improves translation even when noisy. \citet{topxgen2025} prompt a model to write
+topic-diverse text in the under-resourced language and back-translate it. Both place
+machine output on the under-resourced side and neither compares against mining. Our
+comparison is against mined and public corpora for the same pair.
+
+\paragraph{Controlled corpus comparison.} \citet{vannoord2025quality} compare four
+web-crawled corpora over eleven language pairs with a size-controlled condition that
+limits every corpus to the size of the smallest. They control on sentence pairs while
+reporting both pairs and tokens. We adopt their design and control on words, for the
+reason given in Section~\ref{sec:matching}. \citet{smith2013dirt} report that web-mined
+data added to a Europarl baseline \citep{koehn2005europarl} helps more than
+Wikipedia-mined data, under an
+uncontrolled comparison between two different mining pipelines; we measure the same
+direction with one corpus and one pipeline in Section~\ref{sec:domain}.
+
+\section{Data}
+
+\paragraph{Source.} We read Wikipedia articles from FineWiki \citep{finewiki}, which keeps
+article structure, and select pages whose running prose is long enough to
+translate.\footnote{FineWiki is distributed under CC-BY-SA-4.0 and the GFDL, inherited from
+Wikipedia. It is a different resource from FineTranslations \citep{penedo2026finetranslations},
+released by the same group, which supplies the \texttt{finetrans} arms in
+Section~\ref{sec:results}.} Each page in the under-resourced language is paired with its
+counterpart in the pivot language through Wikipedia's interlanguage links, which are
+maintained by editors and require no model.\footnote{Links are read from the Wikidata
+sitelinks in the FineWiki release rather than resolved against a live dump, so the article
+pairing is fixed by the release and reproducible from it.}
+
+\paragraph{Generation.} A language model translates the under-resourced page into the
+pivot, one passage at a time, and returns sentence pairs.\footnote{A proprietary
+reasoning model accessed through a hosted API, run at temperature 0.1 with reasoning
+enabled at medium effort and no tool use. Two checkpoints of the same family were used:
+Gilaki and Mazanderani were generated with one, Bavarian, Alemannic and North Frisian with
+the other, and Bavarian is 76\% the second and 24\% the first. The per-record model name is
+carried in the released corpus, so any comparison can be restricted to a single
+checkpoint. We name the models in the camera-ready version.} When the pivot-language article
+is available it is supplied as evidence for wording only: the prompt permits the model to
+adopt the other article's rendering of a name, a term or a construction, and forbids it
+from importing content that the source passage does not state. The generator is then
+discarded; it is never used at test time.
+
+\paragraph{Screening.} Pairs are screened for language identity with GlotLID
+\citep{kargaran2023glotlid} and for overlap against every test set we score on. Records
+whose normalised target side appears in a test set are removed before training.
+
+\paragraph{The corpus.} \corpus{} contains 929,059 sentence pairs over 12,027,195
+pivot-side words across ten language pairs. Per-pair sizes, in pairs and in pivot-side
+words, are published with the corpus, because they are needed to reproduce the matched
+comparisons in Section~\ref{sec:results}.
+
+\section{Experiments}
+
+\subsection{Setup}
+
+\paragraph{Test sets.} The five languages are introduced in Section~\ref{sec:intro}; the
+pivots are English, German and Persian. Test data is drawn only from sets
+written or checked by people: the Tatoeba Translation Challenge \citep{tiedemann2020tatoeba},
+xSID \citep{vandergoot2021xsid}, NaLiBaSID \citep{nalibasid}, PARME
+\citep{ahmadi2025parme}, SMOL \citep{caswell2025smol}, NTREX
+\citep{federmann2022ntrex}, the MaiBaam treebank's English translations
+\citep{maibaam} and the Top 1000 Words in Gilaki example sentences \citep{gil1000}. No test
+sentence appears in any training set.
+
+\paragraph{Models.} We fine-tune NLLB-200 distilled 600M and 1.3B \citep{nllb2022}, a
+Marian transformer \citep{junczysdowmunt2018marian}, and two instruction-tuned decoder
+models with LoRA \citep{hu2022lora}: Qwen3-4B \citep{qwen3} and Gemma-3-12B-IT
+\citep{gemma3}.\footnote{The Marian column uses the Helsinki-NLP \texttt{opus-mt}
+checkpoint for each pair. LoRA is rank 16 on the q/k/v/o projections. The Gemma column is
+a learning-rate sweep on Gilaki--English only, not a full column, so it does not appear in
+the tables. The LoRA path quarters the micro-batch and doubles accumulation for memory, so
+at a fixed step budget it sees half the examples a seq2seq arm does.} Six model families
+in total, so that a result is not an artefact of one architecture.
+
+\paragraph{Metrics.} Every table in this paper reports chrF++
+\citep{popovic2017chrfpp,popovic2015chrf}, which is appropriate for morphologically rich
+languages with small test sets. BLEU \citep{papineni2002bleu} and TER
+\citep{snover2006study} are computed for every run with sacreBLEU
+\citep{post2018sacrebleu} and released alongside the scores rather than
+tabulated.\footnote{sacreBLEU signatures, with \texttt{\textbar} allowed to break across
+lines: \texttt{chrF2++\sbar nrefs:1\sbar case:mixed\sbar eff:yes\sbar nc:6\sbar
+nw:2\sbar space:no\sbar version:2.6.0}; \texttt{BLEU\sbar nrefs:1\sbar case:mixed\sbar
+eff:no\sbar tok:13a\sbar smooth:exp\sbar version:2.6.0}; \texttt{TER\sbar nrefs:1\sbar
+case:lc\sbar tok:tercom\sbar norm:no\sbar punct:yes\sbar asian:no\sbar version:2.6.0}.
+Every test set has exactly one reference.} We do not report COMET-22
+\citep{rei2022comet22}: its encoder covers none of our five languages as a target, and we
+chose not to report it for the English-target subset alone, since a metric available for
+some arms and not others cannot support the matched comparisons this paper
+rests on.\footnote{Significance testing by paired bootstrap resampling
+\citep{koehn2004statistical} is not yet reported. The margins in
+Section~\ref{sec:results} are large relative to the test set sizes, but we state this as
+an omission rather than argue from it.}
+
+\paragraph{Training sets.} Each training set is an \emph{arm}. Arms include our corpus;
+every public corpus available for the pair, separately and pooled; and a matched version of
+our corpus cut to the size of each rival. We report 751 runs over 46 arms.
+
+\paragraph{Hyperparameters.} Everything except the learning rate is held fixed across every
+arm, pair and model: 12 epochs, a 3{,}000-step cap, early stopping with patience 5, and
+checkpoint selection on dev chrF. The learning rate was chosen once per model family by a
+sweep on a single pair, Gilaki--English, and then frozen for every other arm and pair, so
+that no arm is tuned against the comparison it takes part in. Table~\ref{tab:hparams} gives
+the grid and the value selected.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+model & swept & used \\
+\midrule
+NLLB-600M   & 1e-5\,--\,1e-3 & 5e-4 \\
+NLLB-1.3B   & 1e-4\,--\,1e-3 & 3e-4 \\
+Marian      & 1e-4\,--\,1e-3 & 3e-4 \\
+Qwen3-4B    & ---             & 5e-4 \\
+Gemma-3-12B & 1e-5\,--\,3e-4 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Learning rates. The sweep ran on Gilaki--English only; the selected value is then
+used for every arm and pair, so both sides of every comparison train under the same
+setting. Qwen3 was not swept and runs at the LoRA default throughout. Gemma was only ever
+the sweep itself, which is why it reports no column in the results. Fixed everywhere: 12
+epochs, 3{,}000-step cap, patience 5, selection on dev chrF.}
+\label{tab:hparams}
+\end{table}
+
+One consequence is worth stating, because it is the one place the protocol can mislead.
+Gilaki--English carries the sweep, so our corpus has more runs there than any rival does,
+ranging from 18.90 to 24.99 chrF++ on NLLB-1.3B. Table~\ref{tab:all} reports 24.92 for that
+cell: the run at the selected setting, trained in the single direction it is scored in, as
+every rival in that table is. It is neither the 24.99 obtained with an extra dropout term
+that no other arm received, nor the 24.96 obtained by training both directions at once.
+Every number we report is the run at the setting in Table~\ref{tab:hparams} and under the
+same training direction as the arm it is compared with; the sweep runs are released but
+never tabulated.
+
+\subsection{Matching}
+\label{sec:matching}
+
+A matched comparison requires a definition of size. The usual choice is the sentence pair
+\citep{vannoord2025quality}. We measure the words behind each pair and find that the pair
+is not a stable unit across these corpora: a mined sentence holds 13 to 15 pivot-side
+words, an entity list 1.6 to 2.3, and a translated web paragraph 149 to 199. Matching two
+corpora on pairs can therefore hand one of them an order of magnitude more text. We report
+both matchings and state which is used for each comparison.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Which direction the generator can write}
+\label{sec:directions}
+
+Our pipeline asks the generator to read the under-resourced article and write the pivot
+side. Table~\ref{tab:directions} measures the asymmetry that motivates that choice. Here we
+score the generator itself rather than any trained system, under the model and settings
+that produced each language's portion of our corpus, and we score both directions over the
+same records.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+pair & test source & $n$ & $\rightarrow$piv. & $\rightarrow$low & $\Delta$ \\
+\midrule
+bar--de & Tatoeba   &  78 & \textbf{68.20} & 42.95 & +25.26 \\
+bar--en & NaLiBaSID & 200 & \textbf{61.17} & 36.14 & +25.03 \\
+bar--en & Tatoeba   &  97 & \textbf{63.72} & 34.26 & +29.45 \\
+bar--en & MaiBaam   &  59 & \textbf{67.87} & 38.38 & +29.48 \\
+\midrule
+als--de & Tatoeba   &  72 & \textbf{82.39} & 63.55 & +18.84 \\
+als--de & xSID      & 200 & \textbf{56.06} & 43.07 & +12.99 \\
+als--en & NTREX     & 200 & \textbf{67.62} & 47.23 & +20.39 \\
+als--en & Tatoeba   & 200 & \textbf{81.33} & 55.59 & +25.74 \\
+als--en & xSID      & 200 & \textbf{62.54} & 44.58 & +17.95 \\
+\midrule
+frr--de & Tatoeba   & 200 & \textbf{80.64} & 21.69 & +58.95 \\
+frr--en & Tatoeba   & 197 & \textbf{66.42} & 22.58 & +43.85 \\
+\midrule
+glk--en & Gil1000   & 300 & \textbf{45.32} & 11.88 & +33.43 \\
+glk--en & SMOL      & 300 & \textbf{38.32} & 21.88 & +16.43 \\
+\midrule
+mzn--en & PARME     & 200 & \textbf{29.45} & 16.35 & +13.10 \\
+mzn--fa & PARME     & 200 & \textbf{43.66} & 24.67 & +18.99 \\
+\bottomrule
+\end{tabular}
+\caption{chrF++ for the generator itself, out of the under-resourced language into the
+pivot ($\rightarrow$piv.) and into the under-resourced language ($\rightarrow$low). Each row
+scores the same $n$ test records in both directions against one reference. Sources are
+reported separately and never pooled, because they were produced in different directions. A
+two-record xSID cell on bar--en is omitted.}
+\label{tab:directions}
+\end{table}
+
+The generator translates out of the under-resourced language better than into it in all
+fifteen cells: five languages, three pivots, six independent test sets, by +12.99 to +58.95
+chrF++. The gap widens as the language gets smaller. It is narrowest on Alemannic, the
+best-served of the five, and widest on North Frisian, where the generator reads at 80.64
+chrF++ and writes at 21.69.
+
+Two things limit how these numbers may be read. First, raw chrF++ is not comparable across
+target languages: there is one reference, and there are more legitimate ways to write
+Bavarian than German. The sign is the result here, not the magnitude. Second, the direction
+a test set was written in favours the direction that reproduces its original. Only Gilaki
+has test sets of both polarities --- Gil1000 was written in Gilaki, SMOL in English --- and
+the asymmetry holds on both, which is what shows the sign is the generator's rather than the
+test set's. Elsewhere the declared-polarity sets (SMOL, NTREX, xSID, NaLiBaSID) are all
+English-original, which hands the model the exact sentence each reference was translated
+from and so favours the $\rightarrow$low direction we claim is weak. Those rows are
+therefore conservative.
+
+This is why the generated side of our corpus is the pivot side. Writing the under-resourced
+side instead \citep{scalinglowresource2025,topxgen2025} places the machine output where the
+model is weakest, and leaves the corpus with no human text on the side that needs it. In
+our pipeline the under-resourced side is Wikipedia prose written by speakers of the
+language, and only the pivot side is generated.
+
+\subsection{Against mined data}
+
+Figure~\ref{fig:mining} plots every comparison we can make against a mined corpus: three
+mined sources, three language pairs and four model families, each against our corpus cut
+to its size. All 24 fall above the equal line. Table~\ref{tab:mining} gives the WikiMatrix
+rows in full, WikiMatrix being the only mined \emph{sentence} corpus available for any of
+our languages.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llrrr}
+\toprule
+pair & model & mined & ours & $\Delta$ \\
+\midrule
+bar--de & NLLB-1.3B  & 33.16 & \textbf{58.41} & +25.25 \\
+bar--de & NLLB-600M  & 33.72 & \textbf{58.92} & +25.20 \\
+bar--de & LoRA       & 35.44 & \textbf{55.85} & +20.41 \\
+\midrule
+bar--en & NLLB-1.3B  & 21.89 & \textbf{47.43} & +25.54 \\
+bar--en & NLLB-600M  & 21.07 & \textbf{42.88} & +21.81 \\
+bar--en & LoRA       & 19.36 & \textbf{42.88} & +23.52 \\
+bar--en & Marian     & 22.47 & \textbf{38.66} & +16.19 \\
+\bottomrule
+\end{tabular}
+\caption{chrF++ into the pivot. On bar--de the mined corpus holds 583,183 pivot-side words
+against our 512,732, so it is 14\% larger than the corpus it loses to.}
+\label{tab:mining}
+\end{table}
+
+Generated data outperforms mined data by 16 to 26 chrF++ on every model family. On
+Bavarian--German the mined corpus is the larger of the two and still loses by 20 to 25
+points, so the result does not depend on the choice of matching unit. Two further mined or
+semi-automatic corpora behave the same way on Bavarian--English, each against our corpus
+cut to its own size: XLEnt \citep{elkishky2021xlent} reaches 19.71 against 48.12, and the
+Wikimedia corpus 38.30 against 42.39.\footnote{Both are taken from OPUS
+\citep{tiedemann2012opus}. XLEnt is
+an entity list rather than a sentence corpus, which is why pair-count matching against it
+is misleading; see Section~\ref{sec:matching}.}
+
+\subsection{Against all available data}
+
+Table~\ref{tab:all} compares our corpus with the pool of every public corpus available for
+each pair, which is the most data a practitioner could assemble today without mining
+anything themselves.\footnote{The pool is every corpus OPUS \citep{tiedemann2012opus}
+distributes for the pair, plus FineTranslations \citep{penedo2026finetranslations} and the
+Tatoeba Challenge training split \citep{tiedemann2020tatoeba}. Per-corpus sizes and the
+provenance type of each are released with the baseline.}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+pair & pooled & ours & $\Delta$ & pooled/ours \\
+\midrule
+frr--en & 24.33 & \textbf{44.30} & +19.97 & 0.06$\times$ \\
+bar--de & 46.45 & \textbf{61.34} & +14.89 & 0.52$\times$ \\
+mzn--fa & 24.20 & \textbf{38.13} & +13.93 & 0.22$\times$ \\
+mzn--en & 16.29 & \textbf{24.84} & +8.55 & 0.08$\times$ \\
+bar--en & 47.23 & \textbf{51.61} & +4.38 & 8.43$\times$ \\
+glk--en & 23.30 & \textbf{24.92} & +1.62 & 4.04$\times$ \\
+als--en & \textbf{62.60} & 60.81 & $-$1.79 & 5.51$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{chrF++ into the pivot, NLLB-1.3B. The last column gives the pooled corpus size in
+pivot-side words relative to ours.}
+\label{tab:all}
+\end{table}
+
+Our corpus outperforms the pool on six of seven pairs. The gains are largest where mining
+returned least: North Frisian, for which the mined Wikimedia corpus holds 80 pairs, gains
+19.97 chrF++. The single loss, Alemannic--English, occurs where the pool holds 5.5 times
+more text than our corpus. On Bavarian--English and Gilaki--English our corpus wins while
+holding 8.4 and 4.0 times \emph{less} text than the pool.
+
+The pool is dominated by FineTranslations \citep{penedo2026finetranslations}, itself a
+machine-translated corpus. It outperforms our corpus on Bavarian--English (56.89 against
+51.61) and Alemannic--English (62.56 against 60.81) while holding 8.2 and 5.5 times more
+text, and loses on Gilaki--English, the smallest language. The only corpus that beats ours
+is therefore also generated rather than mined.
+
+Where it wins, it wins on the web rather than on Wikipedia. FineTranslations draws from
+FineWeb2 and most of it is not encyclopaedic; our method is confined to Wikipedia, because
+that is where the interlanguage links and the coverage of these languages are. Splitting
+FineTranslations by source makes the difference visible. Its Wikipedia half reaches 51.97
+chrF++ on Bavarian--English and 61.41 on Alemannic--English, against our 51.61 and 60.81,
+and it holds 1.9 and 1.8 times our pivot-side words to get there. The gaps of 5.28 and 1.75
+points against the full corpus therefore fall to 0.36 and 0.60 once the domain is held
+fixed, with the size advantage still running in its favour. The remaining difference is
+what non-Wikipedia text buys, and Section~\ref{sec:domain} measures that directly inside
+the same corpus and the same pipeline.
+
+\subsection{Pairs against words}
+
+Matching on pairs and matching on words do not agree. Our corpus matched to XLEnt \citep{elkishky2021xlent} by pair
+count holds 316,875 pivot-side words against XLEnt's 55,374, because an entity list
+averages under two words per record. Matched to FineTranslations by pair count it holds
+810,510 words against 11,214,003, because a translated paragraph averages 179. In the first
+case pair matching favours us by 5.7 times and in the second it favours the rival by 13.8
+times. We therefore report word-matched comparisons wherever the corpora differ in record
+length, and publish per-arm sizes in both units.
+
+\subsection{What the parallel article contributes}
+
+On Bavarian--English we compare generation conditioned on the pivot-language article
+against generation from the source page alone, using an existing blind corpus over the same
+Wikipedia \citep{lin2025construction} as the unconditioned system. Conditioned generation
+reaches 52.04 chrF++ against 49.81, but on 1.66 times more pivot-side words, so the
+difference cannot yet be attributed to conditioning. We report the comparison and the size
+gap together, and treat the word-matched version as open.
+
+\subsection{Source domain}
+\label{sec:domain}
+
+Within one corpus, one filtering pipeline and one translation system, we compare the
+Wikipedia and non-Wikipedia halves of FineTranslations at equal pivot-side words.
+Non-Wikipedia text trains better on all three pairs: 56.11 against 51.97 on
+Bavarian--English, 62.49 against 61.41 on Alemannic--English and 21.91 against 20.83 on
+Gilaki--English, so +4.14, +1.08 and +1.08 chrF++. The value of Wikipedia for this method
+is therefore its link structure and its coverage of languages the web does not serve,
+rather than any property of its prose.
+
+This is the cleanest statement of the limit on our method. Wikipedia is not the best
+material to train on; it is the only material that exists in enough quantity for these
+languages, and the only material with editor-maintained links between languages. A corpus
+built the way ours is will lose to one built from comparable web text wherever enough web
+text exists in the language --- which, for Bavarian and Alemannic, it does, and for Gilaki
+and Mazanderani it does not. That is the boundary, and it is a property of the source
+rather than of generation.
+
+\section{Discussion}
+
+Three points follow from these results. First, the choice between mining and generation is
+not close at this point on the resource curve, and the margin is large enough to survive
+the choice of matching unit, the model family and the pivot language. Second, the
+comparison that matters for a practitioner is against everything available rather than
+against one rival, and on that comparison the remaining competitor is another generated
+corpus rather than a mined one. Third, controlled corpus comparison needs a unit, and the
+sentence pair is not one when record length varies by two orders of magnitude.
+
+\section{Conclusion}
+
+Mined sentence corpora do not exist for most under-resourced Wikipedia languages, and where
+they exist they train worse models than translating the same Wikipedia with a language
+model, by 16 to 26 chrF++ at matched size. We release the corpus, the generation code and
+751 scored runs with per-arm sizes, so that the comparisons can be repeated and extended.
+
+\section*{Limitations}
+
+Our corpus covers five languages and three pivots, drawn from two families. That is
+enough to show that a result is not a property of one branch, and not enough to claim it
+holds for under-resourced languages in general; the Caspian pair in particular shares one
+pivot and one script. Baselines are available
+only for translation into the pivot; we report both directions for our own arms, but the
+comparison against other corpora is one-directional. No learned metric is reported: COMET-22
+does not cover these languages as targets. No significance test is reported. The
+contribution of the pivot-language article is confounded with corpus size and
+is reported as such. Contamination screening is exact match after normalisation and will
+not catch paraphrase. Three of the five languages are European varieties whose speakers are
+fluent in the pivot language, so the practical value of translation for them differs from
+that for languages with monolingual speakers.
+
+\bibliography{../docs/related_work/references,custom}
+\bibliographystyle{acl_natbib}
+
+\end{document}

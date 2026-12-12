@@ -1,0 +1,34 @@
+{
+ "code": "lld",
+ "name": "Ladin",
+ "autonym": "Ladin",
+ "glottolog_name": "Ladin",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Each Ladin valley has its own codified written standard: Val Badia, Gherdëina, Fascian, Anpezan. A proposed unified standard, Ladin Dolomitan, is not what most pages use.",
+  "Uses ë, ö, ü and ç."
+ ],
+ "varieties": [
+  "Val Badia and Gherdëina are the two best resourced; our dictionary data covers both."
+ ],
+ "target_languages": [
+  "en",
+  "it"
+ ],
+ "evidence_languages": [
+  "en",
+  "it",
+  "de",
+  "es",
+  "ca",
+  "vec",
+  "ceb",
+  "te"
+ ]
+}

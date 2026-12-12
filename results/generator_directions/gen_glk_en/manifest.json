@@ -1,0 +1,25 @@
+{
+ "run": "gen_glk_en",
+ "finished_at": "2026-11-28T11:12:52Z",
+ "model": "gpt-6-astra",
+ "provider": "astra",
+ "effort": "medium",
+ "thinking": true,
+ "temperature": 0.1,
+ "tools": [],
+ "eval_build": "eval_20261115T134210Z",
+ "split": "test",
+ "sample": 300,
+ "batch": 50,
+ "seed": 42,
+ "languages": [
+  "glk"
+ ],
+ "pivots": [
+  "en"
+ ],
+ "batches_written_this_run": 24,
+ "batches_failed": 0,
+ "batches_total": 24,
+ "measures": "the generator itself, not a trained system"
+}

@@ -1,0 +1,58 @@
+{
+  "language": "glk",
+  "pivot": "en",
+  "arm": "ours",
+  "model": "nllb600m",
+  "direction": "to_pivot",
+  "trained_on": "to_pivot",
+  "unit": "sentence",
+  "beams": 4,
+  "length_penalty": 1.0,
+  "model_source": "/mnt/nikeghbal/gga/dist/data_value/runs/glk-en/ours/nllb600m/to_pivot/sel-chrf/pat5/ep12/model",
+  "test_pairs": 2996,
+  "test_sources": [
+    "dolma_bitext",
+    "gil1000",
+    "parme"
+  ],
+  "by_test_source": {
+    "dolma_bitext": {
+      "pairs": 998,
+      "chrf2pp": 20.003274364774086,
+      "chrf2": 21.753269443923227,
+      "bleu": 3.5337562137138727,
+      "ter": 105.10748809695572,
+      "length_ratio": 0.9806
+    },
+    "gil1000": {
+      "pairs": 998,
+      "chrf2pp": 14.307891696625758,
+      "chrf2": 16.064057186436628,
+      "bleu": 1.8834935903481178,
+      "ter": 111.57491797302224,
+      "length_ratio": 1.043
+    },
+    "parme": {
+      "pairs": 1000,
+      "chrf2pp": 14.670365046454659,
+      "chrf2": 16.200521565996212,
+      "bleu": 0.9577979181573182,
+      "ter": 116.46637393113011,
+      "length_ratio": 1.1101
+    }
+  },
+  "chrf2pp": 17.341012572896073,
+  "chrf2": 19.03025459416373,
+  "bleu": 2.5030601471921274,
+  "ter": 109.88500821369902,
+  "length_ratio": 1.0309,
+  "comet22": null,
+  "recipe": {
+    "label_smoothing": 0.0,
+    "dropout": null,
+    "select_on": "chrf",
+    "patience": 5,
+    "epochs": 12.0
+  },
+  "recipe_source": "recovered from run path; this run predates the recipe field"
+}

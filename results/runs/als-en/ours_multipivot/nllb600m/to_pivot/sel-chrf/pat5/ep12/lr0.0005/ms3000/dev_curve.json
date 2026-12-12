@@ -1,0 +1,81 @@
+{
+ "history": [
+  {
+   "eval_loss": 2.4728002548217773,
+   "eval_chrf2pp": 39.742688367494175,
+   "eval_runtime": 5.5457,
+   "eval_samples_per_second": 44.359,
+   "eval_steps_per_second": 5.59,
+   "epoch": 0.031493087267344816,
+   "step": 250
+  },
+  {
+   "eval_loss": 2.495621681213379,
+   "eval_chrf2pp": 37.90464228439656,
+   "eval_runtime": 3.1172,
+   "eval_samples_per_second": 78.916,
+   "eval_steps_per_second": 9.945,
+   "epoch": 0.06298617453468963,
+   "step": 500
+  },
+  {
+   "eval_loss": 2.4579758644104004,
+   "eval_chrf2pp": 41.92784827943022,
+   "eval_runtime": 2.912,
+   "eval_samples_per_second": 84.478,
+   "eval_steps_per_second": 10.646,
+   "epoch": 0.09447926180203445,
+   "step": 750
+  },
+  {
+   "eval_loss": 2.468424081802368,
+   "eval_chrf2pp": 31.112066855226434,
+   "eval_runtime": 3.397,
+   "eval_samples_per_second": 72.417,
+   "eval_steps_per_second": 9.126,
+   "epoch": 0.12597234906937926,
+   "step": 1000
+  },
+  {
+   "eval_loss": 2.4803240299224854,
+   "eval_chrf2pp": 40.47361214727484,
+   "eval_runtime": 2.9405,
+   "eval_samples_per_second": 83.659,
+   "eval_steps_per_second": 10.542,
+   "epoch": 0.15746543633672408,
+   "step": 1250
+  },
+  {
+   "eval_loss": 2.420405626296997,
+   "eval_chrf2pp": 37.93084697922126,
+   "eval_runtime": 3.0153,
+   "eval_samples_per_second": 81.583,
+   "eval_steps_per_second": 10.281,
+   "epoch": 0.1889585236040689,
+   "step": 1500
+  },
+  {
+   "eval_loss": 2.4522488117218018,
+   "eval_chrf2pp": 41.00505945676246,
+   "eval_runtime": 3.0672,
+   "eval_samples_per_second": 80.205,
+   "eval_steps_per_second": 10.107,
+   "epoch": 0.2204516108714137,
+   "step": 1750
+  },
+  {
+   "eval_loss": 2.4488368034362793,
+   "eval_chrf2pp": 37.11605632901382,
+   "eval_runtime": 3.1767,
+   "eval_samples_per_second": 77.438,
+   "eval_steps_per_second": 9.758,
+   "epoch": 0.2519446981387585,
+   "step": 2000
+  }
+ ],
+ "evaluations": 8,
+ "best_eval_loss": 2.420405626296997,
+ "best_eval_chrf2pp": 41.92784827943022,
+ "final_eval_loss": 2.4488368034362793,
+ "best_at_fraction": 0.375
+}

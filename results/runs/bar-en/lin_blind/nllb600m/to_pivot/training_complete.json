@@ -1,0 +1,25 @@
+{
+ "base": "facebook/nllb-200-distilled-600M",
+ "model": "nllb600m",
+ "direction": "to_pivot",
+ "trained_directions": [
+  "to_pivot"
+ ],
+ "tags": {
+  "low": "bar_Latn",
+  "pivot": "eng_Latn",
+  "added": true,
+  "seeded_from": "deu_Latn",
+  "low_id": 256204,
+  "pivot_id": 256047
+ },
+ "train_pairs": 106211,
+ "dev_pairs": 1073,
+ "epochs": 3,
+ "learning_rate": 3e-05,
+ "seed": 42,
+ "seconds": 864.9,
+ "train_loss": 4.751147558985944,
+ "gpu": "NVIDIA H200 NVL",
+ "cuda_visible_devices": "1"
+}

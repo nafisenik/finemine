@@ -1,0 +1,102 @@
+[
+ {
+  "arms": [
+   "ours",
+   "human",
+   "ours_matched_human",
+   "ours_plus_human"
+  ],
+  "name": "mined_against_human",
+  "question": "Is mined grounded data worth as much as human-written parallel data?",
+  "read_as": "`ours` against `human` is the headline comparison. `ours_matched_human` is ours cut to human's pair count -- see the size_match caveat, because our sentences are longer than the human ones in all four pairs that have a human arm. `ours_plus_human` asks whether mined data still adds on top."
+ },
+ {
+  "arms": [
+   "public",
+   "public_prose",
+   "ours_matched_public",
+   "ours_plus_public",
+   "baseline_all",
+   "ours_matched_baseline_all",
+   "baseline_translatewiki",
+   "ours_matched_baseline_translatewiki",
+   "baseline_wikimatrix",
+   "ours_matched_baseline_wikimatrix",
+   "baseline_wikimedia",
+   "ours_matched_baseline_wikimedia",
+   "baseline_xlent",
+   "ours_matched_baseline_xlent",
+   "baseline_tatoeba",
+   "ours_matched_baseline_tatoeba"
+  ],
+  "name": "against_existing_public_data",
+  "question": "Does mined data beat the training data a practitioner could already download today?",
+  "read_as": "`baseline_all` is everything the gathered release holds, including machine translations and entity lists; the named `baseline_*` arms are its parts. `public_prose` excludes the entity lists and UI strings, which is why `ours_matched_public` is matched against that and not against `public`. XLEnt is an entity list at 1.6-2.3 words a record, so its pair-count match is the most distorted in the table."
+ },
+ {
+  "arms": [
+   "finetrans_clean",
+   "ours_matched_finetrans",
+   "ours_plus_finetrans",
+   "baseline_finetranslations",
+   "ours_matched_baseline_finetranslations",
+   "finetrans_wiki",
+   "ours_matched_finetrans_wiki",
+   "finetrans_nonwiki",
+   "ours_matched_finetrans_nonwiki",
+   "finetrans_nonwiki_matched_wiki",
+   "finetrans_wordmatched",
+   "finetrans_wordmatched_wiki",
+   "finetrans_wordmatched_nonwiki"
+  ],
+  "name": "finetranslations",
+  "question": "Does mined data beat a large machine-translated corpus, and does Wikipedia or the open web train a better model?",
+  "read_as": "Two different questions share these arms, and only one of them is cleanly answerable. FineTranslations records are machine-translated FineWeb2 documents averaging 149-199 English words against 13-15 for a mined sentence, so every `ours_matched_finetrans*` cell is matched on pair count and gave FineTranslations roughly thirteen times the text; those comparisons also vary segmentation and human-against-machine provenance at once, so no size control repairs them. `finetrans_nonwiki_matched_wiki` against `finetrans_wiki` is the comparison with a single free variable: same corpus, filter, translator and paragraph granularity, equal pivot-side words, differing only in which pages were crawled."
+ },
+ {
+  "arms": [
+   "ours_scale_1000",
+   "ours_scale_5000",
+   "ours_scale_20000",
+   "ours_scale_all"
+  ],
+  "name": "corpus_scale",
+  "question": "How much does more mined data buy?",
+  "read_as": "The same pipeline at increasing document counts, so the curve is a property of the data rather than of the model."
+ },
+ {
+  "arms": [
+   "ours_multipivot",
+   "ours_multilingual"
+  ],
+  "name": "pivots_and_pooling",
+  "question": "Does pooling across pivot languages or across source languages help?",
+  "read_as": "`ours_multipivot` pools a language's pivots; `ours_multilingual` pools several source languages into one model."
+ },
+ {
+  "arms": [
+   "bt_only",
+   "ours_plus_bt"
+  ],
+  "name": "back_translation",
+  "question": "How does mined data compare with back-translated monolingual text?",
+  "read_as": "The back-translations were produced by the reverse models trained here, so their quality is bounded by this experiment's own weakest column."
+ },
+ {
+  "arms": [
+   "lin_blind",
+   "ours_matched_lin",
+   "gga_blind",
+   "ours_matched_gga",
+   "gga_laser",
+   "gga_bge_m3",
+   "gga_variant_a",
+   "gga_variant_b",
+   "paired_ours",
+   "paired_gga"
+  ],
+  "name": "other_alignment_implementations",
+  "question": "How do other implementations of the same alignment idea compare?",
+  "read_as": "`lin_*` is a linguist-built alignment. The `gga_*` arms are a concurrent, independently written implementation of the same idea, recorded here as a reference point rather than as a competitor. `paired_*` restricts both sides to the documents they have in common."
+ }
+]

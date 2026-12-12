@@ -1,0 +1,28 @@
+{
+ "code": "dag",
+ "name": "Dagbani",
+ "autonym": "dagbanli",
+ "glottolog_name": "Dagbani",
+ "family": "Atlantic-Congo",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Latin alphabet with the additional letters ɛ, ɣ, ŋ and ʒ.",
+  "Dagbani is tonal but tone is not marked in ordinary writing."
+ ],
+ "target_languages": [
+  "en",
+  "sw"
+ ],
+ "evidence_languages": [
+  "en",
+  "sw",
+  "ig",
+  "yo",
+  "sv"
+ ]
+}

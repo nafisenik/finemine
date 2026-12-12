@@ -1,0 +1,62 @@
+{
+ "language": "bar",
+ "pivot": "en",
+ "arm": "ours_matched_baseline_translatewiki",
+ "model": "nllb600m",
+ "direction": "to_pivot",
+ "trained_on": "to_pivot",
+ "unit": "sentence",
+ "beams": 4,
+ "length_penalty": 1.0,
+ "recipe": {
+  "label_smoothing": 0.0,
+  "dropout": null,
+  "select_on": "chrf",
+  "patience": 5,
+  "epochs": 12.0,
+  "learning_rate": 0.0005,
+  "warmup_steps": 0,
+  "max_steps": 3000,
+  "seed": 42
+ },
+ "model_source": "/mnt/nikeghbal/gga/dist/data_value/runs/bar-en/ours_matched_baseline_translatewiki/nllb600m/to_pivot/sel-chrf/pat5/ep12/lr0.0005/ms3000/model",
+ "test_pairs": 1807,
+ "test_sources": [
+  "maibaam",
+  "nalibasid",
+  "tatoeba_challenge",
+  "xsid"
+ ],
+ "by_test_source": {
+  "maibaam": {
+   "pairs": 59,
+   "chrf2pp": 39.04111115295553,
+   "chrf2": 39.95642004524025,
+   "bleu": 19.606171013914455,
+   "ter": 74.02061855670104,
+   "length_ratio": 1.0844
+  },
+  "nalibasid": {
+   "pairs": 1649,
+   "chrf2pp": 39.775244310593884,
+   "chrf2": 42.62580398264266,
+   "bleu": 15.31936314347098,
+   "ter": 75.92166879523201,
+   "length_ratio": 1.0897
+  },
+  "tatoeba_challenge": {
+   "pairs": 97,
+   "chrf2pp": 32.252840508950726,
+   "chrf2": 32.23310369707672,
+   "bleu": 17.628130213826495,
+   "ter": 84.86312399355877,
+   "length_ratio": 1.0365
+  }
+ },
+ "chrf2pp": 39.41259614380974,
+ "chrf2": 42.04659303268248,
+ "bleu": 15.63160716016361,
+ "ter": 76.23154623154623,
+ "length_ratio": 1.0866,
+ "comet22": null
+}

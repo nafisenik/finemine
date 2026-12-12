@@ -1,0 +1,62 @@
+{
+ "language": "bar",
+ "pivot": "en",
+ "arm": "lin_blind",
+ "model": "nllb600m",
+ "direction": "to_pivot",
+ "trained_on": "to_pivot",
+ "unit": "mixed",
+ "beams": 4,
+ "length_penalty": 0.8,
+ "recipe": {
+  "label_smoothing": 0.0,
+  "dropout": null,
+  "select_on": "chrf",
+  "patience": 5,
+  "epochs": 12.0,
+  "learning_rate": 0.0005,
+  "warmup_steps": 0,
+  "max_steps": 0,
+  "seed": 42
+ },
+ "model_source": "/mnt/nikeghbal/gga/dist/data_value/runs/bar-en/lin_blind/nllb600m/to_pivot/unit_mixed/sel-chrf/pat5/ep12/lr0.0005/model",
+ "test_pairs": 1807,
+ "test_sources": [
+  "maibaam",
+  "nalibasid",
+  "tatoeba_challenge",
+  "xsid"
+ ],
+ "by_test_source": {
+  "maibaam": {
+   "pairs": 59,
+   "chrf2pp": 44.36091846764603,
+   "chrf2": 45.166111373069995,
+   "bleu": 23.894808229527168,
+   "ter": 65.36082474226804,
+   "length_ratio": 1.066
+  },
+  "nalibasid": {
+   "pairs": 1649,
+   "chrf2pp": 44.689740795950904,
+   "chrf2": 47.37192734067568,
+   "bleu": 20.045334816372957,
+   "ter": 64.09535972754364,
+   "length_ratio": 1.0521
+  },
+  "tatoeba_challenge": {
+   "pairs": 97,
+   "chrf2pp": 30.975164631357693,
+   "chrf2": 31.060751206726465,
+   "bleu": 17.228588116959546,
+   "ter": 83.25281803542673,
+   "length_ratio": 1.0016
+  }
+ },
+ "chrf2pp": 44.02610339414967,
+ "chrf2": 46.52205981742873,
+ "bleu": 20.092846937093356,
+ "ter": 65.05050505050505,
+ "length_ratio": 1.05,
+ "comet22": null
+}

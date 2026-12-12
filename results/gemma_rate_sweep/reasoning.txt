@@ -1,0 +1,9 @@
+# hypotheses with a Gemma reasoning channel stripped before scoring
+# A non-zero count is a finding: the 12B checkpoint emits <|channel>thought even
+# with thinking off, and this number is printed only here, never into scores.json.
+--- gemma_a
+  none reported (no hypothesis carried a reasoning channel)
+--- gemma_b
+  none reported (no hypothesis carried a reasoning channel)
+--- gemma_c
+  none reported (no hypothesis carried a reasoning channel)

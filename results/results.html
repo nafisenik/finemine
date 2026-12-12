@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Translation results for underserved languages</title>
+<style>
+:root { --line:#d8d8d8; --head:#f4f4f4; --ours:#eef6ff; --warn:#8a5200; }
+* { box-sizing:border-box; }
+body { font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       margin:0; padding:2rem 2.5rem 4rem; color:#1a1a1a; max-width:1400px; }
+h1 { font-size:1.5rem; margin:0 0 .25rem; }
+h2 { font-size:1.15rem; margin:2.5rem 0 .5rem; padding-bottom:.3rem;
+     border-bottom:2px solid var(--line); }
+h3 { font-size:.98rem; margin:1.6rem 0 .4rem; color:#333; }
+p  { max-width:60rem; }
+.sub { color:#666; margin:0 0 1.5rem; }
+table { border-collapse:collapse; margin:.5rem 0 1rem; font-size:13px; }
+th,td { border:1px solid var(--line); padding:.3rem .55rem; text-align:right;
+        white-space:nowrap; }
+th { background:var(--head); font-weight:600; text-align:center; vertical-align:bottom; }
+td.l,th.l { text-align:left; }
+tr.ours td { background:var(--ours); }
+tr.ours td.l:first-child { font-weight:600; }
+.hint { font-weight:400; color:#666; font-size:11px; }
+.sig  { color:#0a6b23; font-weight:600; }
+.ns   { color:var(--warn); }
+.loss { color:#a11; font-weight:600; }
+.tag { display:inline-block; font-size:11px; padding:.05rem .35rem; border-radius:3px;
+       border:1px solid var(--line); background:#fafafa; color:#444; }
+.note { background:#fcfbf4; border-left:3px solid #d9c87a; padding:.7rem 1rem;
+        margin:1rem 0; max-width:60rem; }
+.neg { background:#fdf4f4; border-left:3px solid #c98b8b; padding:.7rem 1rem;
+       margin:1rem 0; max-width:60rem; }
+code { background:#f4f4f4; padding:.05rem .25rem; border-radius:3px; font-size:12px; }
+footer { margin-top:3rem; color:#666; font-size:12px; border-top:1px solid var(--line);
+         padding-top:1rem; }
+</style></head><body>
+
+<h1>Translation results for underserved languages</h1>
+<p class="sub">Generated 2026-11-18 08:50 UTC from
+126 scored runs (35 of them ablations) across
+2 languages: Bavarian, Gilaki.
+This is an interim report; the sweep is still running.</p>
+
+<div class="note">
+<strong>How to read the comparison column.</strong> A delta is only a result when its
+p-value is below 0.05. Anything else is printed as <em>not significant</em>, including
+small positive numbers. One such row in this project &mdash; <code>ours_plus_public</code>
+beating OPUS out of pivot by +0.16 chrF++ at p=0.129 &mdash; was withdrawn after the test
+was run. TER counts edits, so a negative TER delta is an improvement.
+</div>
+
+
+<h2>What the comparisons say</h2>
+<p>Every row below is a paired bootstrap of one arm against its designated rival on the
+same test sentences, 1000 resamples. An arm is only
+compared with a rival trained on the same recipe, the same direction and the same
+granularity.</p>
+<h3>Significant gains (27)</h3>
+<ul><li><code>bar-en/ours_plus_public/nllb600m/to_pivot/to_pivot/</code> +4.05 chrF++ vs <code>public</code>, p=0.001</li><li><code>glk-fa/ours_plus_human/nllb600m/to_pivot/both/</code> +3.81 chrF++ vs <code>human</code>, p=0.001</li><li><code>bar-en/ours/nllb600m/to_pivot/both/</code> +3.52 chrF++ vs <code>public_prose</code>, p=0.001</li><li><code>bar-en/ours/nllb600m/to_pivot/to_pivot/</code> +3.40 chrF++ vs <code>public_prose</code>, p=0.001</li><li><code>glk-fa/ours_plus_human/nllb600m/to_pivot/to_pivot/</code> +2.50 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-en/ours_plus_human/nllb600m/to_pivot/both/</code> +1.81 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-en/ours_plus_finetrans/nllb600m/to_pivot/to_pivot/</code> +1.70 chrF++ vs <code>finetrans_clean</code>, p=0.001</li><li><code>glk-en/ours_plus_human/nllb600m/to_pivot/to_pivot/</code> +1.53 chrF++ vs <code>human</code>, p=0.001</li><li><code>bar-en/public_prose/nllb600m/to_pivot/to_pivot/</code> +1.51 chrF++ vs <code>public</code>, p=0.001</li><li><code>glk-fa/ours_matched_human/nllb600m/to_pivot/both/</code> +1.32 chrF++ vs <code>human</code>, p=0.001</li><li><code>bar-en/ours/nllb600m/from_pivot/both/</code> +0.91 chrF++ vs <code>public_prose</code>, p=0.001</li><li><code>bar-en/ours/nllb600m/from_pivot/from_pivot/</code> +0.89 chrF++ vs <code>public_prose</code>, p=0.001</li><li><code>glk-en/ours_matched_human/nllb600m/to_pivot/both/</code> +0.72 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-fa/ours_plus_human/nllb600m/from_pivot/from_pivot/</code> +0.65 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-en/ours_matched_human/nllb600m/from_pivot/both/</code> +0.57 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-fa/ours_matched_human/nllb600m/to_pivot/to_pivot/</code> +0.54 chrF++ vs <code>human</code>, p=0.012</li><li><code>bar-en/ours_plus_finetrans/nllb600m/to_pivot/to_pivot/</code> +0.51 chrF++ vs <code>finetrans_clean</code>, p=0.005</li><li><code>bar-en/ours_plus_finetrans/nllb600m/from_pivot/from_pivot/</code> +0.46 chrF++ vs <code>finetrans_clean</code>, p=0.006</li><li><code>glk-en/ours_matched_human/nllb600m/from_pivot/from_pivot/</code> +0.39 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-en/ours_matched_human/nllb600m/to_pivot/to_pivot/</code> +0.37 chrF++ vs <code>human</code>, p=0.006</li><li><code>glk-en/ours_plus_human/nllb600m/from_pivot/both/</code> +0.36 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-fa/ours_plus_human/nllb600m/from_pivot/both/</code> +0.35 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-en/ours_matched_finetrans/nllb600m/to_pivot/to_pivot/</code> +0.25 chrF++ vs <code>finetrans_clean</code>, p=0.031</li><li><code>glk-fa/ours_matched_human/nllb600m/from_pivot/from_pivot/</code> +0.23 chrF++ vs <code>human</code>, p=0.001</li><li><code>glk-en/ours_plus_finetrans/nllb600m/from_pivot/from_pivot/</code> +0.23 chrF++ vs <code>finetrans_clean</code>, p=0.001</li><li><code>glk-fa/ours_matched_human/nllb600m/from_pivot/both/</code> +0.21 chrF++ vs <code>human</code>, p=0.003</li><li><code>glk-en/ours_plus_human/nllb600m/from_pivot/from_pivot/</code> +0.16 chrF++ vs <code>human</code>, p=0.007</li></ul>
+<h3>Significant losses (9)</h3>
+<ul><li><code>bar-en/gga_laser/nllb600m/to_pivot/to_pivot/</code> -6.06 chrF++ vs <code>gga_blind</code>, p=0.001</li><li><code>bar-en/gga_bge_m3/nllb600m/to_pivot/to_pivot/</code> -5.70 chrF++ vs <code>gga_blind</code>, p=0.001</li><li><code>bar-en/ours_matched_gga/nllb600m/to_pivot/to_pivot/</code> -1.27 chrF++ vs <code>gga_blind</code>, p=0.001</li><li><code>bar-en/ours_matched_lin/nllb600m/from_pivot/from_pivot/</code> -1.20 chrF++ vs <code>lin_blind</code>, p=0.001</li><li><code>bar-en/ours_matched_finetrans/nllb600m/to_pivot/to_pivot/</code> -0.98 chrF++ vs <code>finetrans_clean</code>, p=0.001</li><li><code>bar-en/ours_matched_lin/nllb600m/from_pivot/both/</code> -0.91 chrF++ vs <code>lin_blind</code>, p=0.001</li><li><code>bar-en/public_prose/nllb600m/from_pivot/from_pivot/</code> -0.77 chrF++ vs <code>public</code>, p=0.001</li><li><code>bar-en/paired_ours/nllb600m/to_pivot/to_pivot/</code> -0.59 chrF++ vs <code>paired_gga</code>, p=0.001</li><li><code>bar-en/paired_ours/nllb600m/from_pivot/from_pivot/</code> -0.51 chrF++ vs <code>paired_gga</code>, p=0.001</li></ul>
+<h3>Differences that are not significant (7)</h3>
+<p class='sub'>These are ties. None of them is evidence of a difference in either
+direction.</p>
+<ul><li><code>bar-en/gga_variant_a/nllb600m/to_pivot/to_pivot/</code> -0.41 chrF++ vs <code>gga_blind</code>, p=0.052</li><li><code>bar-en/gga_variant_b/nllb600m/to_pivot/to_pivot/</code> -0.28 chrF++ vs <code>gga_blind</code>, p=0.075</li><li><code>bar-en/ours_matched_finetrans/nllb600m/from_pivot/from_pivot/</code> +0.21 chrF++ vs <code>finetrans_clean</code>, p=0.120</li><li><code>bar-en/ours_plus_public/nllb600m/from_pivot/from_pivot/</code> +0.16 chrF++ vs <code>public</code>, p=0.129</li><li><code>bar-en/ours_matched_lin/nllb600m/to_pivot/to_pivot/</code> +0.04 chrF++ vs <code>lin_blind</code>, p=0.355</li><li><code>glk-en/ours_matched_finetrans/nllb600m/from_pivot/from_pivot/</code> +0.03 chrF++ vs <code>finetrans_clean</code>, p=0.179</li><li><code>bar-en/ours_matched_lin/nllb600m/to_pivot/both/</code> -0.02 chrF++ vs <code>lin_blind</code>, p=0.405</li></ul>
+
+
+<h2>Results by language and direction</h2>
+<p>Rows shaded blue are this project's data. <span class="tag">rival</span> is
+arm's-length external work. <span class="tag">concurrent</span> is a separate
+implementation by a student under the same supervision, which is neither an external
+baseline nor this project's method. <span class="tag">floor</span> is NLLB-600M with no
+fine-tuning, which answers whether any of this beats the off-the-shelf model.</p>
+<h3>Bavarian &rarr; German</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>104,418</td><td>78</td><td>37.74</td><td>15.83</td><td>71.35</td><td>0.999</td><td class='l'></td></tr>
+<tr class=''><td class='l'>NLLB-600M, no fine-tuning</td><td class='l'><span class='tag'>floor</span></td><td>zeroshot</td><td>&mdash;</td><td>78</td><td>33.50</td><td>13.85</td><td>78.85</td><td>0.922</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, all corpus types</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>56,409</td><td>78</td><td>35.13</td><td>13.39</td><td>75.77</td><td>0.969</td><td class='l'></td></tr>
+</tbody></table>
+<h3>English &rarr; Bavarian</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours) <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>28.87</td><td>5.35</td><td>87.36</td><td>1.085</td><td class='l'><span class='sig'>+0.91 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>29.02</td><td>5.88</td><td>86.07</td><td>1.078</td><td class='l'><span class='sig'>+0.89 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to FineTranslations size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>31,569</td><td>1,807</td><td>29.01</td><td>5.67</td><td>87.05</td><td>1.076</td><td class='l'><span class='ns'>+0.21 not significant (p=0.120)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to Lin et al. size <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>28.87</td><td>5.38</td><td>87.46</td><td>1.086</td><td class='l'><span class='loss'>-0.91 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to Lin et al. size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>28.98</td><td>5.85</td><td>86.09</td><td>1.077</td><td class='l'><span class='loss'>-1.20 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + FineTranslations</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>136,988</td><td>1,807</td><td>29.26</td><td>5.24</td><td>87.42</td><td>1.100</td><td class='l'><span class='sig'>+0.46 (p=0.006)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + OPUS <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>150,698</td><td>1,807</td><td>28.86</td><td>5.45</td><td>87.40</td><td>1.083</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours + OPUS</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>150,698</td><td>1,807</td><td>29.06</td><td>5.87</td><td>86.44</td><td>1.063</td><td class='l'><span class='ns'>+0.16 not significant (p=0.129)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, shared-source subset</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>5,621</td><td>1,807</td><td>28.52</td><td>4.53</td><td>90.18</td><td>1.133</td><td class='l'><span class='loss'>-0.51 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>NLLB-600M, no fine-tuning</td><td class='l'><span class='tag'>floor</span></td><td>zeroshot</td><td>&mdash;</td><td>1,807</td><td>27.75</td><td>3.70</td><td>92.59</td><td>1.158</td><td class='l'></td></tr>
+<tr class=''><td class='l'>FineTranslations, GlotLID-filtered</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>31,569</td><td>1,807</td><td>28.80</td><td>4.49</td><td>91.47</td><td>1.141</td><td class='l'></td></tr>
+<tr class=''><td class='l'>Lin et al. 2024 <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>106,211</td><td>1,807</td><td>29.77</td><td>6.24</td><td>86.19</td><td>1.091</td><td class='l'></td></tr>
+<tr class=''><td class='l'>Lin et al. 2024</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>106,211</td><td>1,807</td><td>30.18</td><td>7.07</td><td>84.26</td><td>1.065</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, all corpus types</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>45,279</td><td>1,807</td><td>28.90</td><td>5.99</td><td>86.87</td><td>1.065</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, prose only <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>18,412</td><td>1,807</td><td>27.95</td><td>4.81</td><td>89.10</td><td>1.105</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, prose only</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>18,412</td><td>1,807</td><td>28.13</td><td>4.94</td><td>88.59</td><td>1.102</td><td class='l'><span class='loss'>-0.77 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>Shared-source subset (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>5,621</td><td>1,807</td><td>29.03</td><td>4.79</td><td>89.23</td><td>1.133</td><td class='l'></td></tr>
+</tbody></table>
+<h3>Bavarian &rarr; English</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours) <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>39.14</td><td>16.28</td><td>71.56</td><td>1.034</td><td class='l'><span class='sig'>+3.52 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>39.10</td><td>16.85</td><td>69.13</td><td>1.014</td><td class='l'><span class='sig'>+3.40 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to FineTranslations size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>31,569</td><td>1,807</td><td>38.80</td><td>16.50</td><td>69.22</td><td>1.012</td><td class='l'><span class='loss'>-0.98 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to 20k</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>19,997</td><td>1,807</td><td>38.77</td><td>16.09</td><td>70.84</td><td>1.024</td><td class='l'><span class='loss'>-1.27 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to Lin et al. size <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>39.22</td><td>16.58</td><td>70.36</td><td>1.018</td><td class='l'><span class='ns'>-0.02 not significant (p=0.405)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to Lin et al. size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>38.99</td><td>16.79</td><td>69.22</td><td>1.013</td><td class='l'><span class='ns'>+0.04 not significant (p=0.355)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + FineTranslations</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>136,988</td><td>1,807</td><td>40.29</td><td>17.28</td><td>68.12</td><td>1.019</td><td class='l'><span class='sig'>+0.51 (p=0.005)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + OPUS <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>150,698</td><td>1,807</td><td>38.82</td><td>16.49</td><td>70.19</td><td>1.012</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours + OPUS</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>150,698</td><td>1,807</td><td>38.24</td><td>16.69</td><td>68.57</td><td>0.994</td><td class='l'><span class='sig'>+4.05 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, 1,000 pairs</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>1,000</td><td>1,807</td><td>37.83</td><td>13.69</td><td>80.11</td><td>1.106</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, 20,000 pairs</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>20,000</td><td>1,807</td><td>38.67</td><td>16.02</td><td>70.89</td><td>1.024</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, 5,000 pairs</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>5,000</td><td>1,807</td><td>38.75</td><td>15.60</td><td>72.32</td><td>1.028</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, full corpus</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>105,419</td><td>1,807</td><td>39.02</td><td>16.86</td><td>69.20</td><td>1.014</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, shared-source subset</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>5,621</td><td>1,807</td><td>38.66</td><td>15.21</td><td>72.73</td><td>1.032</td><td class='l'><span class='loss'>-0.59 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>NLLB-600M, no fine-tuning</td><td class='l'><span class='tag'>floor</span></td><td>zeroshot</td><td>&mdash;</td><td>1,807</td><td>37.07</td><td>12.17</td><td>86.91</td><td>1.181</td><td class='l'></td></tr>
+<tr class=''><td class='l'>FineTranslations, GlotLID-filtered</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>31,569</td><td>1,807</td><td>39.78</td><td>15.37</td><td>73.20</td><td>1.069</td><td class='l'></td></tr>
+<tr class=''><td class='l'>Lin et al. 2024 <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>106,211</td><td>1,807</td><td>39.24</td><td>16.17</td><td>72.71</td><td>1.048</td><td class='l'></td></tr>
+<tr class=''><td class='l'>Lin et al. 2024</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>106,211</td><td>1,807</td><td>38.95</td><td>15.09</td><td>77.31</td><td>1.081</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, all corpus types</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>45,279</td><td>1,807</td><td>34.19</td><td>13.86</td><td>74.27</td><td>0.985</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, prose only <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>18,412</td><td>1,807</td><td>35.62</td><td>12.66</td><td>82.00</td><td>1.102</td><td class='l'></td></tr>
+<tr class=''><td class='l'>OPUS, prose only</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>18,412</td><td>1,807</td><td>35.70</td><td>12.89</td><td>78.97</td><td>1.071</td><td class='l'><span class='sig'>+1.51 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>BGE-M3 mining (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>19,998</td><td>1,807</td><td>34.34</td><td>9.94</td><td>103.92</td><td>1.359</td><td class='l'><span class='loss'>-5.70 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>Blind (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>19,997</td><td>1,807</td><td>40.04</td><td>16.03</td><td>72.05</td><td>1.063</td><td class='l'></td></tr>
+<tr class=''><td class='l'>LASER mining (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>19,997</td><td>1,807</td><td>33.97</td><td>9.46</td><td>105.93</td><td>1.376</td><td class='l'><span class='loss'>-6.06 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>Variant A (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>19,997</td><td>1,807</td><td>39.63</td><td>15.49</td><td>74.27</td><td>1.089</td><td class='l'><span class='ns'>-0.41 not significant (p=0.052)</span></td></tr>
+<tr class=''><td class='l'>Variant B (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>19,996</td><td>1,807</td><td>39.76</td><td>15.95</td><td>72.03</td><td>1.062</td><td class='l'><span class='ns'>-0.28 not significant (p=0.075)</span></td></tr>
+<tr class=''><td class='l'>Shared-source subset (concurrent)</td><td class='l'><span class='tag'>concurrent</span></td><td>nllb600m</td><td>5,621</td><td>1,807</td><td>39.25</td><td>15.17</td><td>74.78</td><td>1.071</td><td class='l'></td></tr>
+</tbody></table>
+<h3>English &rarr; Gilaki</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours) <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,645</td><td>2,996</td><td>10.19</td><td>0.28</td><td>123.11</td><td>1.070</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,645</td><td>2,996</td><td>10.13</td><td>0.30</td><td>123.90</td><td>1.081</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to FineTranslations size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>2,011</td><td>2,996</td><td>9.90</td><td>0.26</td><td>119.67</td><td>1.030</td><td class='l'><span class='ns'>+0.03 not significant (p=0.179)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>10.05</td><td>0.28</td><td>120.95</td><td>1.044</td><td class='l'><span class='sig'>+0.57 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>9.94</td><td>0.27</td><td>123.41</td><td>1.065</td><td class='l'><span class='sig'>+0.39 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + FineTranslations</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>11,656</td><td>2,996</td><td>10.10</td><td>0.30</td><td>125.10</td><td>1.094</td><td class='l'><span class='sig'>+0.23 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,065</td><td>2,996</td><td>9.84</td><td>0.25</td><td>132.59</td><td>1.149</td><td class='l'><span class='sig'>+0.36 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,065</td><td>2,996</td><td>9.72</td><td>0.26</td><td>135.92</td><td>1.169</td><td class='l'><span class='sig'>+0.16 (p=0.007)</span></td></tr>
+<tr class=''><td class='l'>NLLB-600M, no fine-tuning</td><td class='l'><span class='tag'>floor</span></td><td>zeroshot</td><td>&mdash;</td><td>2,996</td><td>9.80</td><td>0.23</td><td>119.57</td><td>1.026</td><td class='l'></td></tr>
+<tr class=''><td class='l'>FineTranslations, GlotLID-filtered</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>2,011</td><td>2,996</td><td>9.87</td><td>0.26</td><td>119.98</td><td>1.028</td><td class='l'></td></tr>
+<tr class=''><td class='l'>PARME, human-curated <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>9.48</td><td>0.21</td><td>131.72</td><td>1.123</td><td class='l'></td></tr>
+<tr class=''><td class='l'>PARME, human-curated</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>9.55</td><td>0.22</td><td>126.12</td><td>1.092</td><td class='l'></td></tr>
+</tbody></table>
+<h3>Gilaki &rarr; English</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours) <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,645</td><td>2,996</td><td>16.34</td><td>2.11</td><td>120.87</td><td>1.133</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,645</td><td>2,996</td><td>16.46</td><td>2.15</td><td>115.13</td><td>1.063</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,645</td><td>2,996</td><td>17.34</td><td>2.50</td><td>109.89</td><td>1.031</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to FineTranslations size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>2,011</td><td>2,996</td><td>15.10</td><td>1.50</td><td>132.58</td><td>1.225</td><td class='l'><span class='sig'>+0.25 (p=0.031)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>15.49</td><td>1.58</td><td>135.88</td><td>1.279</td><td class='l'><span class='sig'>+0.72 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>15.60</td><td>1.66</td><td>129.19</td><td>1.193</td><td class='l'><span class='sig'>+0.37 (p=0.006)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + FineTranslations</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>11,656</td><td>2,996</td><td>16.55</td><td>1.99</td><td>121.30</td><td>1.140</td><td class='l'><span class='sig'>+1.70 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,065</td><td>2,996</td><td>16.58</td><td>2.07</td><td>122.77</td><td>1.152</td><td class='l'><span class='sig'>+1.81 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,065</td><td>2,996</td><td>16.76</td><td>2.19</td><td>119.27</td><td>1.097</td><td class='l'><span class='sig'>+1.53 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, 1,000 pairs</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>1,000</td><td>2,996</td><td>14.68</td><td>1.37</td><td>139.24</td><td>1.287</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, 5,000 pairs</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>5,000</td><td>2,996</td><td>15.86</td><td>1.82</td><td>123.11</td><td>1.148</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, full corpus</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,645</td><td>2,996</td><td>16.40</td><td>2.14</td><td>114.11</td><td>1.052</td><td class='l'></td></tr>
+<tr class=''><td class='l'>NLLB-600M, no fine-tuning</td><td class='l'><span class='tag'>floor</span></td><td>zeroshot</td><td>&mdash;</td><td>2,996</td><td>14.21</td><td>1.23</td><td>141.89</td><td>1.311</td><td class='l'></td></tr>
+<tr class=''><td class='l'>FineTranslations, GlotLID-filtered</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>2,011</td><td>2,996</td><td>14.85</td><td>1.32</td><td>139.22</td><td>1.316</td><td class='l'></td></tr>
+<tr class=''><td class='l'>PARME, human-curated <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>14.77</td><td>1.34</td><td>159.79</td><td>1.448</td><td class='l'></td></tr>
+<tr class=''><td class='l'>PARME, human-curated</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>2,996</td><td>15.23</td><td>1.48</td><td>139.01</td><td>1.253</td><td class='l'></td></tr>
+</tbody></table>
+<h3>Persian &rarr; Gilaki</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours) <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,629</td><td>1,999</td><td>10.24</td><td>0.11</td><td>117.23</td><td>1.075</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,629</td><td>1,999</td><td>10.62</td><td>0.12</td><td>121.97</td><td>1.122</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>10.04</td><td>0.11</td><td>117.24</td><td>1.077</td><td class='l'><span class='sig'>+0.21 (p=0.003)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>10.14</td><td>0.11</td><td>118.86</td><td>1.097</td><td class='l'><span class='sig'>+0.23 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,049</td><td>1,999</td><td>10.18</td><td>0.11</td><td>119.04</td><td>1.104</td><td class='l'><span class='sig'>+0.35 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,049</td><td>1,999</td><td>10.55</td><td>0.13</td><td>129.94</td><td>1.177</td><td class='l'><span class='sig'>+0.65 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>PARME, human-curated <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>9.83</td><td>0.09</td><td>123.53</td><td>1.123</td><td class='l'></td></tr>
+<tr class=''><td class='l'>PARME, human-curated</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>9.90</td><td>0.11</td><td>121.09</td><td>1.101</td><td class='l'></td></tr>
+</tbody></table>
+<h3>Gilaki &rarr; Persian</h3>
+<table><thead><tr>
+<th class='l'>training data</th><th class='l'>kind</th>
+<th>model</th><th>train pairs</th><th>test</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+<th class='l'>vs its rival</th></tr></thead><tbody>
+<tr class='ours'><td class='l'>Grounded alignment (ours) <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,629</td><td>1,999</td><td>13.89</td><td>0.58</td><td>158.46</td><td>1.479</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Grounded alignment (ours)</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>9,629</td><td>1,999</td><td>15.75</td><td>0.80</td><td>131.09</td><td>1.230</td><td class='l'></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>11.98</td><td>0.38</td><td>217.46</td><td>1.982</td><td class='l'><span class='sig'>+1.32 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours, matched to PARME size</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>14.08</td><td>0.51</td><td>163.32</td><td>1.542</td><td class='l'><span class='sig'>+0.54 (p=0.012)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,049</td><td>1,999</td><td>14.48</td><td>0.61</td><td>168.04</td><td>1.559</td><td class='l'><span class='sig'>+3.81 (p=0.001)</span></td></tr>
+<tr class='ours'><td class='l'>Ours + PARME</td><td class='l'><span class='tag'>ours</span></td><td>nllb600m</td><td>13,049</td><td>1,999</td><td>16.04</td><td>0.86</td><td>134.63</td><td>1.280</td><td class='l'><span class='sig'>+2.50 (p=0.001)</span></td></tr>
+<tr class=''><td class='l'>PARME, human-curated <span class='tag'>bidirectional</span></td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>10.67</td><td>0.24</td><td>343.77</td><td>3.048</td><td class='l'></td></tr>
+<tr class=''><td class='l'>PARME, human-curated</td><td class='l'><span class='tag'>rival</span></td><td>nllb600m</td><td>3,420</td><td>1,999</td><td>13.54</td><td>0.35</td><td>217.41</td><td>1.969</td><td class='l'></td></tr>
+</tbody></table>
+
+<h2>Ablations</h2>
+<h3>Training unit</h3>
+<table><thead><tr>
+<th class='l'>language</th><th class='l'>training data</th>
+<th class='l'>setting</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+</tr></thead><tbody>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>baseline</td><td>39.24</td><td>16.17</td><td>72.71</td><td>1.048</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>baseline</td><td>38.95</td><td>15.09</td><td>77.31</td><td>1.081</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>document <span class='hint'>(-0.20 chrF++)</span></td><td>38.75</td><td>14.75</td><td>75.10</td><td>1.073</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>mixed <span class='hint'>(+0.12 chrF++)</span></td><td>39.07</td><td>14.99</td><td>78.52</td><td>1.085</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>multi <span class='hint'>(+0.21 chrF++)</span></td><td>39.16</td><td>14.59</td><td>81.44</td><td>1.085</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>paragraph <span class='hint'>(+0.00 chrF++)</span></td><td>38.95</td><td>15.16</td><td>72.94</td><td>1.074</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>39.14</td><td>16.28</td><td>71.56</td><td>1.034</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>39.10</td><td>16.85</td><td>69.13</td><td>1.014</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document <span class='hint'>(-0.35 chrF++)</span></td><td>38.74</td><td>14.39</td><td>76.01</td><td>1.064</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>mixed <span class='hint'>(+0.31 chrF++)</span></td><td>39.41</td><td>16.97</td><td>68.83</td><td>1.018</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>multi <span class='hint'>(+0.51 chrF++)</span></td><td>39.61</td><td>16.97</td><td>68.38</td><td>1.019</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph <span class='hint'>(+0.25 chrF++)</span></td><td>39.34</td><td>15.80</td><td>71.06</td><td>1.036</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Ours, shared-source subset</td><td class='l'>baseline</td><td>38.66</td><td>15.21</td><td>72.73</td><td>1.032</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Ours, shared-source subset</td><td class='l'>document <span class='hint'>(-1.10 chrF++)</span></td><td>37.56</td><td>13.16</td><td>81.81</td><td>1.124</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Ours, shared-source subset</td><td class='l'>mixed <span class='hint'>(-0.17 chrF++)</span></td><td>38.49</td><td>14.95</td><td>73.76</td><td>1.041</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Ours, shared-source subset</td><td class='l'>multi <span class='hint'>(-0.11 chrF++)</span></td><td>38.55</td><td>14.63</td><td>74.07</td><td>1.053</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Ours, shared-source subset</td><td class='l'>paragraph <span class='hint'>(-0.40 chrF++)</span></td><td>38.26</td><td>14.25</td><td>76.43</td><td>1.065</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>baseline</td><td>14.77</td><td>1.34</td><td>159.79</td><td>1.448</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>baseline</td><td>15.23</td><td>1.48</td><td>139.01</td><td>1.253</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>document <span class='hint'>(-0.33 chrF++)</span></td><td>14.90</td><td>1.43</td><td>140.08</td><td>1.283</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>mixed <span class='hint'>(+0.35 chrF++)</span></td><td>15.58</td><td>1.56</td><td>137.08</td><td>1.235</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>multi <span class='hint'>(+0.35 chrF++)</span></td><td>15.57</td><td>1.56</td><td>137.09</td><td>1.235</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>paragraph <span class='hint'>(-0.33 chrF++)</span></td><td>14.90</td><td>1.43</td><td>140.15</td><td>1.283</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>16.34</td><td>2.11</td><td>120.87</td><td>1.133</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>16.46</td><td>2.15</td><td>115.13</td><td>1.063</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>17.34</td><td>2.50</td><td>109.89</td><td>1.031</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document <span class='hint'>(-2.73 chrF++)</span></td><td>14.61</td><td>1.30</td><td>141.69</td><td>1.334</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document+lp0.6 <span class='hint'>(-2.54 chrF++)</span></td><td>14.80</td><td>2.00</td><td>104.69</td><td>0.874</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document+lp0.8 <span class='hint'>(-2.61 chrF++)</span></td><td>14.73</td><td>1.64</td><td>120.48</td><td>1.075</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document+lp1.2 <span class='hint'>(-2.93 chrF++)</span></td><td>14.42</td><td>1.11</td><td>161.63</td><td>1.546</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>mixed <span class='hint'>(-0.64 chrF++)</span></td><td>16.70</td><td>2.08</td><td>116.00</td><td>1.079</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>multi <span class='hint'>(-0.14 chrF++)</span></td><td>17.20</td><td>2.27</td><td>115.89</td><td>1.093</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph <span class='hint'>(-1.63 chrF++)</span></td><td>15.71</td><td>1.64</td><td>127.30</td><td>1.189</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph+lp0.6 <span class='hint'>(-1.65 chrF++)</span></td><td>15.69</td><td>2.16</td><td>103.78</td><td>0.884</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph+lp0.8 <span class='hint'>(-1.61 chrF++)</span></td><td>15.73</td><td>1.95</td><td>113.84</td><td>1.017</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph+lp1.2 <span class='hint'>(-1.75 chrF++)</span></td><td>15.59</td><td>1.42</td><td>142.74</td><td>1.365</td></tr>
+</tbody></table>
+<p class='sub'>The chrF++ shift in brackets is against that same arm's own baseline row, not against any rival. It carries no p-value: the paired bootstrap in this report compares an arm to its rival, and variant-against-variant tests are run separately.</p>
+
+<div class="neg">
+<strong>The document-structure hypothesis did not hold.</strong> This corpus is aligned at
+document and paragraph level, and the reason for building it that way was the expectation
+that longer training units would carry more signal. They do not: training on whole
+paragraphs or whole documents is significantly <em>worse</em> than training on sentences
+(&minus;0.75 and &minus;1.84 chrF++, both p=0.001). The <code>mixed</code> unit does help
+(+0.25 chrF++, p=0.010), but it helps the PARME arm slightly <em>more</em> (+0.35,
+p=0.002) &mdash; and PARME has no document structure at all, so its "paragraphs" are
+arbitrary windows. The gain is therefore generic length-and-position augmentation, not
+evidence that our document boundaries carry training signal. The document structure is how
+this data was obtained and grounded; on this evidence it is not an advantage at training
+time.
+</div>
+
+<h3>Beam-search length penalty (no retraining)</h3>
+<table><thead><tr>
+<th class='l'>language</th><th class='l'>training data</th>
+<th class='l'>setting</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+</tr></thead><tbody>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>39.14</td><td>16.28</td><td>71.56</td><td>1.034</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>39.10</td><td>16.85</td><td>69.13</td><td>1.014</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>lp0.6 <span class='hint'>(-0.02 chrF++)</span></td><td>39.07</td><td>17.32</td><td>66.38</td><td>0.966</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>lp0.8 <span class='hint'>(+0.05 chrF++)</span></td><td>39.15</td><td>17.26</td><td>67.20</td><td>0.986</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>lp1.2 <span class='hint'>(+0.04 chrF++)</span></td><td>39.13</td><td>16.44</td><td>70.36</td><td>1.038</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>16.34</td><td>2.11</td><td>120.87</td><td>1.133</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>16.46</td><td>2.15</td><td>115.13</td><td>1.063</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>17.34</td><td>2.50</td><td>109.89</td><td>1.031</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document+lp0.6 <span class='hint'>(-2.54 chrF++)</span></td><td>14.80</td><td>2.00</td><td>104.69</td><td>0.874</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document+lp0.8 <span class='hint'>(-2.61 chrF++)</span></td><td>14.73</td><td>1.64</td><td>120.48</td><td>1.075</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>document+lp1.2 <span class='hint'>(-2.93 chrF++)</span></td><td>14.42</td><td>1.11</td><td>161.63</td><td>1.546</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>lp0.6 <span class='hint'>(-1.18 chrF++)</span></td><td>16.16</td><td>2.36</td><td>99.41</td><td>0.844</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>lp0.8 <span class='hint'>(-1.00 chrF++)</span></td><td>16.34</td><td>2.45</td><td>105.89</td><td>0.936</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>lp1.2 <span class='hint'>(-0.91 chrF++)</span></td><td>16.43</td><td>1.85</td><td>127.34</td><td>1.204</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph+lp0.6 <span class='hint'>(-1.65 chrF++)</span></td><td>15.69</td><td>2.16</td><td>103.78</td><td>0.884</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph+lp0.8 <span class='hint'>(-1.61 chrF++)</span></td><td>15.73</td><td>1.95</td><td>113.84</td><td>1.017</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>paragraph+lp1.2 <span class='hint'>(-1.75 chrF++)</span></td><td>15.59</td><td>1.42</td><td>142.74</td><td>1.365</td></tr>
+</tbody></table>
+<p class='sub'>The chrF++ shift in brackets is against that same arm's own baseline row, not against any rival. It carries no p-value: the paired bootstrap in this report compares an arm to its rival, and variant-against-variant tests are run separately.</p>
+<h3>Fine-tuning recipe</h3>
+<table><thead><tr>
+<th class='l'>language</th><th class='l'>training data</th>
+<th class='l'>setting</th>
+<th>chrF++</th>
+<th>BLEU</th>
+<th>TER<br><span class='hint'>lower better</span></th>
+<th>len ratio<br><span class='hint'>1.0 best</span></th>
+</tr></thead><tbody>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>baseline</td><td>39.24</td><td>16.17</td><td>72.71</td><td>1.048</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>baseline</td><td>38.95</td><td>15.09</td><td>77.31</td><td>1.081</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Lin et al. 2024</td><td class='l'>selectchrf+patience5 <span class='hint'>(+0.03 chrF++)</span></td><td>38.98</td><td>16.02</td><td>71.64</td><td>1.051</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>39.14</td><td>16.28</td><td>71.56</td><td>1.034</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>baseline</td><td>39.10</td><td>16.85</td><td>69.13</td><td>1.014</td></tr>
+<tr><td class='l'>Bavarian &rarr; English</td><td class='l'>Grounded alignment (ours)</td><td class='l'>selectchrf+patience5 <span class='hint'>(+0.18 chrF++)</span></td><td>39.27</td><td>17.15</td><td>68.61</td><td>1.008</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>baseline</td><td>14.77</td><td>1.34</td><td>159.79</td><td>1.448</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>baseline</td><td>15.23</td><td>1.48</td><td>139.01</td><td>1.253</td></tr>
+<tr><td class='l'>Gilaki &rarr; English</td><td class='l'>PARME, human-curated</td><td class='l'>selectchrf+patience5 <span class='hint'>(+0.88 chrF++)</span></td><td>16.11</td><td>1.91</td><td>137.40</td><td>1.216</td></tr>
+</tbody></table>
+<p class='sub'>The chrF++ shift in brackets is against that same arm's own baseline row, not against any rival. It carries no p-value: the paired bootstrap in this report compares an arm to its rival, and variant-against-variant tests are run separately.</p>
+
+<footer>
+<p>Source: <code>dist/data_value/report.json</code> and
+<code>dist/data_value/prepare_manifest.json</code>, written by
+<code>scripts/data_value_experiment.py</code>. Regenerate with
+<code>python3 scripts/results_report.py</code>. No number on this page is typed by hand.</p>
+<p>Caveats that apply to every table: the into-pivot direction trains on model-written
+target text, so chrF++ against a human reference measures agreement with that reference
+rather than adequacy; test sets are small for these languages, which is why every
+comparison carries a p-value; PARME's published results files do not record the direction
+of their evaluation, so its own numbers are not quoted head-to-head here; and COMET-22 is
+held out as a validator and is never used as a training or selection signal.</p>
+</footer>
+</body></html>

@@ -1,0 +1,29 @@
+{
+ "code": "bug",
+ "name": "Buginese",
+ "autonym": "Basa Ugi",
+ "glottolog_name": "Buginese",
+ "family": "Austronesian",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Buginese Wikipedia is written in the Latin alphabet.",
+  "Buginese is historically written in the Lontara script; where Lontara appears on a page it is deliberate and must be reproduced exactly."
+ ],
+ "target_languages": [
+  "en",
+  "id"
+ ],
+ "evidence_languages": [
+  "en",
+  "id",
+  "ceb",
+  "ms",
+  "mg",
+  "jv"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "code": "glk",
+ "name": "Gilaki",
+ "autonym": "گیلکی",
+ "glottolog_name": "Gilaki",
+ "family": "Indo-European",
+ "script": "Perso-Arabic",
+ "script_names": [
+  "ARABIC"
+ ],
+ "direction": "right to left",
+ "role": "source",
+ "orthography": [
+  "Written in the Perso-Arabic script, right to left, using the Persian letter inventory.",
+  "Gilaki Wikipedia writes vowels that Persian spelling leaves out, with the diacritic ٚ and the letters أ, ؤ and ئ. Do not normalise these away; they are the orthography, not typos.",
+  "Eastern Arabic-Indic digits ۰-۹ are normal in running text."
+ ],
+ "varieties": [
+  "Eastern Gilaki (Lahijan, Langarud) and Western Gilaki (Rasht) differ in both vocabulary and spelling. PARME labels its Gilaki data with exactly this split."
+ ],
+ "pitfalls": [
+  "Zero-width non-joiner use is inconsistent across articles.",
+  "Mazanderani is the closest relative and shares much vocabulary; a Mazanderani reference article is good evidence for a term but is a different language."
+ ],
+ "target_languages": [
+  "en",
+  "fa"
+ ],
+ "evidence_languages": [
+  "en",
+  "fa",
+  "tg",
+  "ku",
+  "ckb",
+  "mzn"
+ ]
+}

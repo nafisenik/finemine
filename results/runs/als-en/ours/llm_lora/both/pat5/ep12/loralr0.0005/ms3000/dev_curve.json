@@ -1,0 +1,104 @@
+{
+ "history": [
+  {
+   "eval_loss": 3.4265503883361816,
+   "eval_runtime": 3.583,
+   "eval_samples_per_second": 137.316,
+   "eval_steps_per_second": 34.329,
+   "epoch": 0.015549681231534754,
+   "step": 250
+  },
+  {
+   "eval_loss": 3.3381917476654053,
+   "eval_runtime": 2.7482,
+   "eval_samples_per_second": 179.023,
+   "eval_steps_per_second": 44.756,
+   "epoch": 0.03109936246306951,
+   "step": 500
+  },
+  {
+   "eval_loss": 3.2626349925994873,
+   "eval_runtime": 2.7326,
+   "eval_samples_per_second": 180.046,
+   "eval_steps_per_second": 45.011,
+   "epoch": 0.04664904369460426,
+   "step": 750
+  },
+  {
+   "eval_loss": 3.2959890365600586,
+   "eval_runtime": 2.7221,
+   "eval_samples_per_second": 180.744,
+   "eval_steps_per_second": 45.186,
+   "epoch": 0.06219872492613902,
+   "step": 1000
+  },
+  {
+   "eval_loss": 3.065034866333008,
+   "eval_runtime": 2.7258,
+   "eval_samples_per_second": 180.498,
+   "eval_steps_per_second": 45.124,
+   "epoch": 0.07774840615767377,
+   "step": 1250
+  },
+  {
+   "eval_loss": 3.132066249847412,
+   "eval_runtime": 2.7346,
+   "eval_samples_per_second": 179.916,
+   "eval_steps_per_second": 44.979,
+   "epoch": 0.09329808738920851,
+   "step": 1500
+  },
+  {
+   "eval_loss": 3.1721389293670654,
+   "eval_runtime": 2.745,
+   "eval_samples_per_second": 179.236,
+   "eval_steps_per_second": 44.809,
+   "epoch": 0.10884776862074327,
+   "step": 1750
+  },
+  {
+   "eval_loss": 3.0303955078125,
+   "eval_runtime": 2.756,
+   "eval_samples_per_second": 178.521,
+   "eval_steps_per_second": 44.63,
+   "epoch": 0.12439744985227803,
+   "step": 2000
+  },
+  {
+   "eval_loss": 3.0824108123779297,
+   "eval_runtime": 2.7518,
+   "eval_samples_per_second": 178.791,
+   "eval_steps_per_second": 44.698,
+   "epoch": 0.1399471310838128,
+   "step": 2250
+  },
+  {
+   "eval_loss": 3.0463178157806396,
+   "eval_runtime": 2.7259,
+   "eval_samples_per_second": 180.494,
+   "eval_steps_per_second": 45.123,
+   "epoch": 0.15549681231534754,
+   "step": 2500
+  },
+  {
+   "eval_loss": 3.0593972206115723,
+   "eval_runtime": 2.7029,
+   "eval_samples_per_second": 182.028,
+   "eval_steps_per_second": 45.507,
+   "epoch": 0.17104649354688228,
+   "step": 2750
+  },
+  {
+   "eval_loss": 3.056410789489746,
+   "eval_runtime": 2.7323,
+   "eval_samples_per_second": 180.071,
+   "eval_steps_per_second": 45.018,
+   "epoch": 0.18659617477841703,
+   "step": 3000
+  }
+ ],
+ "evaluations": 12,
+ "best_eval_loss": 3.0303955078125,
+ "best_eval_chrf2pp": 28.913567606232967,
+ "final_eval_loss": 3.056410789489746
+}

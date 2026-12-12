@@ -1,0 +1,43 @@
+{
+ "language": "mzn",
+ "pivot": "fa",
+ "arm": "ours",
+ "model": "nllb600m",
+ "direction": "from_pivot",
+ "trained_on": "from_pivot",
+ "unit": "sentence",
+ "beams": 4,
+ "length_penalty": 1.0,
+ "recipe": {
+  "label_smoothing": 0.0,
+  "dropout": null,
+  "select_on": "loss",
+  "patience": 0,
+  "epochs": 3,
+  "learning_rate": 3e-05,
+  "warmup_steps": 0,
+  "max_steps": 0,
+  "seed": 42
+ },
+ "model_source": "/mnt/nikeghbal/gga/dist/data_value/runs/mzn-fa/ours/nllb600m/from_pivot/model",
+ "test_pairs": 1000,
+ "test_sources": [
+  "parme"
+ ],
+ "by_test_source": {
+  "parme": {
+   "pairs": 1000,
+   "chrf2pp": 21.841010620723804,
+   "chrf2": 24.6496160139268,
+   "bleu": 1.7484158231965978,
+   "ter": 100.54047414322565,
+   "length_ratio": 1.1122
+  }
+ },
+ "chrf2pp": 21.841010620723804,
+ "chrf2": 24.6496160139268,
+ "bleu": 1.7484158231965978,
+ "ter": 100.54047414322565,
+ "length_ratio": 1.1122,
+ "comet22": null
+}

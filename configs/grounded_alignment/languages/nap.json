@@ -1,0 +1,29 @@
+{
+ "code": "nap",
+ "name": "Neapolitan",
+ "autonym": "Napulitano",
+ "glottolog_name": "Continental Southern Italian",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Neapolitan has no single standard orthography.",
+  "Unstressed final vowels are commonly written as e, and apocope is often marked with an apostrophe."
+ ],
+ "target_languages": [
+  "en",
+  "it"
+ ],
+ "evidence_languages": [
+  "en",
+  "it",
+  "es",
+  "ca",
+  "vec",
+  "ar"
+ ]
+}

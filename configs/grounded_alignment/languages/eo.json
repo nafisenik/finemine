@@ -1,0 +1,16 @@
+{
+ "code": "eo",
+ "name": "Esperanto",
+ "autonym": "Esperanto",
+ "glottolog_name": "Esperanto",
+ "family": "Artificial Language",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Esperanto alphabet with ĉ ĝ ĥ ĵ ŝ ŭ. Write the real diacritics, not the x- or h-substitutions."
+ ]
+}

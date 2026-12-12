@@ -1,0 +1,32 @@
+{
+ "gemma_lora": {
+  "checkpoint": "google/gemma-3-12b-it",
+  "kind": "decoder-only, LoRA rank 16 on q/k/v/o (0.178% trainable)",
+  "note": "only a learning-rate sweep on glk-en was run, not a full column. Its hypotheses carry a reasoning channel that is stripped before scoring"
+ },
+ "llm_lora": {
+  "checkpoint": "Qwen/Qwen3-4B",
+  "kind": "decoder-only, LoRA rank 16 on q/k/v/o",
+  "note": "the adapter path quarters the micro-batch and doubles accumulation for memory, so at a fixed step budget it sees half the examples a seq2seq arm does -- see effective_batch"
+ },
+ "marian": {
+  "checkpoint": "Helsinki-NLP opus-mt, per pair",
+  "kind": "seq2seq fine-tune",
+  "note": "a much smaller older model, included so the data claims are not read off one architecture"
+ },
+ "nllb1b3": {
+  "checkpoint": "facebook/nllb-200-1.3B",
+  "kind": "seq2seq fine-tune",
+  "note": "the strongest seq2seq column; the FineTranslations comparisons run here"
+ },
+ "nllb600m": {
+  "checkpoint": "facebook/nllb-200-distilled-600M",
+  "kind": "seq2seq fine-tune",
+  "note": "the workhorse: most arms were run here first because it is the cheapest model that still responds to data quality"
+ },
+ "zeroshot": {
+  "checkpoint": "the base model, untrained",
+  "kind": "no training",
+  "note": "the floor: what the pretrained model scores before seeing any of this data"
+ }
+}

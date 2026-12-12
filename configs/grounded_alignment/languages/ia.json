@@ -1,0 +1,25 @@
+{
+ "code": "ia",
+ "name": "Interlingua",
+ "autonym": "interlingua",
+ "glottolog_name": "Interlingua (International Auxiliary Language Association)",
+ "family": "Artificial Language",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Constructed language with a naturalistic Romance vocabulary and no diacritics."
+ ],
+ "target_languages": [
+  "en",
+  "eo"
+ ],
+ "evidence_languages": [
+  "en",
+  "eo",
+  "nl"
+ ]
+}

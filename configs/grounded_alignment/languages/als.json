@@ -1,0 +1,31 @@
+{
+ "code": "als",
+ "name": "Alemannic",
+ "autonym": "Alemannisch",
+ "glottolog_name": "Central Alemannic",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Alemannic Wikipedia covers Swiss German, Alsatian, Swabian, Vorarlbergisch and Baden Alemannic, each with its own spelling habits and no shared standard.",
+  "Swiss German writing does not use ß; it writes ss."
+ ],
+ "varieties": [
+  "Swiss German, Alsatian, Swabian, Vorarlbergisch. NTREX distinguishes Bernese (gsw-BE) from Zurich (gsw-ZH) German."
+ ],
+ "target_languages": [
+  "en",
+  "de"
+ ],
+ "evidence_languages": [
+  "en",
+  "de",
+  "fr",
+  "af",
+  "lb"
+ ]
+}

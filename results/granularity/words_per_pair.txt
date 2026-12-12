@@ -1,0 +1,64 @@
+# Matched arms against the target each one DECLARES in ARMS[*][match_size_of].
+# ratio = our pivot-side words / theirs at the same pair count. >1 flatters us.
+pair     arm                                      declared target                 pairs tgtpairs  w/pair     tgt    ratio
+als-de   ours_matched_baseline_all                baseline_all                       32       32    10.4    17.0    0.61x
+als-de   ours_matched_baseline_wikimedia          baseline_wikimedia                 32       32    10.4    17.0    0.61x
+als-de   ours_matched_public                      public_prose                       32       32    10.4    17.0    0.61x
+als-en   ours_matched_baseline_all                baseline_all                   108549   108549    14.3   186.2    0.08x
+als-en   ours_matched_baseline_finetranslations   baseline_finetranslations      108540   108540    14.3   186.2    0.08x
+als-en   ours_matched_baseline_translatewiki      baseline_translatewiki              5        5    16.0    16.0    1.00x
+als-en   ours_matched_baseline_wikimedia          baseline_wikimedia                  4        4    17.2    22.8    0.76x
+als-en   ours_matched_finetrans                   finetrans_clean                 76523    76523    14.3   189.5    0.08x
+als-en   ours_matched_finetrans_nonwiki           finetrans_nonwiki               71372    71372    14.3   191.1    0.07x
+als-en   ours_matched_finetrans_wiki              finetrans_wiki                  37168    37168    14.3   176.9    0.08x
+als-en   ours_matched_public                      public_prose                        4        4    17.2    22.8    0.76x
+bar-de   ours_matched_baseline_all                baseline_all                    56409    56409    12.1    11.8    1.03x
+bar-de   ours_matched_baseline_tatoeba            baseline_tatoeba                   14       14     9.9     6.1    1.60x
+bar-de   ours_matched_baseline_wikimatrix         baseline_wikimatrix             41943    41943    12.2    13.9    0.88x
+bar-de   ours_matched_baseline_wikimedia          baseline_wikimedia               3077     3077    12.7    20.2    0.63x
+bar-de   ours_matched_baseline_xlent              baseline_xlent                  11375    11375    12.4     1.6    7.60x
+bar-de   ours_matched_public                      public_prose                    45034    45034    12.2    14.3    0.85x
+bar-en   ours_matched_baseline_all                baseline_all                   105419   107960    12.9   106.4    0.12x  PAIRS DIFFER -2.4%
+bar-en   ours_matched_baseline_finetranslations   baseline_finetranslations       62681    62681    12.9   178.9    0.07x
+bar-en   ours_matched_baseline_tatoeba            baseline_tatoeba                   19       19    19.5     7.5    2.59x
+bar-en   ours_matched_baseline_translatewiki      baseline_translatewiki           2535     2535    13.1     5.0    2.63x
+bar-en   ours_matched_baseline_wikimatrix         baseline_wikimatrix             16980    16980    13.1     9.9    1.33x
+bar-en   ours_matched_baseline_wikimedia          baseline_wikimedia               1413     1413    12.8    28.3    0.45x
+bar-en   ours_matched_baseline_xlent              baseline_xlent                  24332    24332    13.0     2.3    5.72x
+bar-en   ours_matched_finetrans                   finetrans_clean                 31569    31569    13.1   178.7    0.07x
+bar-en   ours_matched_finetrans_nonwiki           finetrans_nonwiki               46021    46021    13.0   187.6    0.07x
+bar-en   ours_matched_finetrans_wiki              finetrans_wiki                  16660    16660    13.1   154.9    0.08x
+bar-en   ours_matched_gga                         gga_blind                       19997    19997    13.1    16.2    0.81x
+bar-en   ours_matched_lin                         lin_blind                      105419   106211    12.9     7.7    1.66x  PAIRS DIFFER -0.7%
+bar-en   ours_matched_public                      public_prose                    18412    18412    13.1    11.3    1.16x
+frr-de   ours_matched_baseline_all                baseline_all                      123      123     7.9     6.3    1.26x
+frr-de   ours_matched_baseline_tatoeba            baseline_tatoeba                  117      117     7.5     6.0    1.26x
+frr-de   ours_matched_baseline_wikimedia          baseline_wikimedia                  6        6     5.7    12.8    0.44x
+frr-de   ours_matched_public                      public_prose                      123      123     7.9     6.3    1.26x
+frr-en   ours_matched_baseline_all                baseline_all                     4588     4588     8.9     7.0    1.28x
+frr-en   ours_matched_baseline_tatoeba            baseline_tatoeba                    2        2    12.0     4.0    3.00x
+frr-en   ours_matched_baseline_translatewiki      baseline_translatewiki           4582     4582     8.9     7.0    1.28x
+frr-en   ours_matched_baseline_wikimedia          baseline_wikimedia                  4        4     7.5    17.0    0.44x
+frr-en   ours_matched_public                      public_prose                        6        6     6.0    12.7    0.47x
+glk-en   ours_matched_baseline_all                baseline_all                     4088     4088    14.9   142.6    0.10x
+glk-en   ours_matched_baseline_finetranslations   baseline_finetranslations        3024     3024    15.0   189.8    0.08x
+glk-en   ours_matched_baseline_translatewiki      baseline_translatewiki            982      982    14.9     3.7    3.96x
+glk-en   ours_matched_baseline_wikimedia          baseline_wikimedia                 82       82    11.2    65.3    0.17x
+glk-en   ours_matched_finetrans                   finetrans_clean                  2011     2011    15.0   190.5    0.08x
+glk-en   ours_matched_finetrans_nonwiki           finetrans_nonwiki                2464     2464    14.7   198.9    0.07x
+glk-en   ours_matched_finetrans_wiki              finetrans_wiki                    560      560    14.5   149.6    0.10x
+glk-en   ours_matched_human                       human                            3420     3420    15.0    11.4    1.32x
+glk-en   ours_matched_public                      public_prose                       82       82    11.2    65.3    0.17x
+glk-fa   ours_matched_baseline_all                baseline_all                      593      593    14.4    50.7    0.28x
+glk-fa   ours_matched_baseline_wikimedia          baseline_wikimedia                593      593    14.4    50.7    0.28x
+glk-fa   ours_matched_human                       human                            3420     3420    14.8    12.9    1.16x
+glk-fa   ours_matched_public                      public_prose                      593      593    14.4    50.7    0.28x
+mzn-en   ours_matched_baseline_all                baseline_all                     3026     3026    14.9    12.7    1.17x
+mzn-en   ours_matched_baseline_translatewiki      baseline_translatewiki           2388     2388    15.1     5.1    2.95x
+mzn-en   ours_matched_baseline_wikimedia          baseline_wikimedia                638      638    15.0    41.1    0.37x
+mzn-en   ours_matched_human                       human                            2344     2344    15.1     9.7    1.55x
+mzn-en   ours_matched_public                      public_prose                      638      638    15.0    41.1    0.37x
+mzn-fa   ours_matched_baseline_all                baseline_all                     2627     2627    15.4    40.7    0.38x
+mzn-fa   ours_matched_baseline_wikimedia          baseline_wikimedia               2627     2627    15.4    40.7    0.38x
+mzn-fa   ours_matched_human                       human                            2345     2345    15.3    10.5    1.46x
+mzn-fa   ours_matched_public                      public_prose                     2627     2627    15.4    40.7    0.38x

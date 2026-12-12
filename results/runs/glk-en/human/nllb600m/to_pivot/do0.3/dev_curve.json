@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "eval_loss": 3.53786039352417,
+   "eval_runtime": 5.9475,
+   "eval_samples_per_second": 168.139,
+   "eval_steps_per_second": 21.017,
+   "epoch": 3.0,
+   "step": 162
+  }
+ ],
+ "evaluations": 1,
+ "best_eval_loss": 3.53786039352417,
+ "best_eval_chrf2pp": null,
+ "final_eval_loss": 3.53786039352417,
+ "best_at_fraction": 1.0
+}

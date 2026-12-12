@@ -1,0 +1,30 @@
+{
+ "code": "eml",
+ "name": "Emiliano-Romagnolo",
+ "autonym": "emiliàn e rumagnòl",
+ "glottolog_name": "Emiliano",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Emilian and Romagnol are written with several local orthographies (Bolognese, Modenese, Romagnol among them), using accents to mark vowel length and quality."
+ ],
+ "target_languages": [
+  "en",
+  "fr"
+ ],
+ "evidence_languages": [
+  "en",
+  "fr",
+  "it",
+  "ca",
+  "ur",
+  "oc",
+  "lmo",
+  "ht"
+ ]
+}

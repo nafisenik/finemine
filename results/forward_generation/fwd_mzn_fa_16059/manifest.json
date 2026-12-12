@@ -1,0 +1,40 @@
+{
+ "run": "fwd_mzn_fa_16059",
+ "finished_at": "2026-11-27T22:51:41Z",
+ "strategy": "forward",
+ "model": "gpt-6-astra",
+ "provider": "astra",
+ "thinking": true,
+ "effort": "medium",
+ "temperature": 0.1,
+ "tools": [],
+ "max_source_words": 16059,
+ "languages": [
+  "mzn"
+ ],
+ "pivots": [
+  "fa"
+ ],
+ "ours_settings_by_language": {
+  "mzn": {
+   "model": "gpt-6-astra",
+   "effort": "medium",
+   "thinking": true,
+   "run": "mzn",
+   "documents": 8123
+  }
+ },
+ "settings_drift": {},
+ "single_variable_control": true,
+ "totals_this_invocation": {
+  "documents": 6,
+  "pairs": 637,
+  "source_words": 14484,
+  "failed": 0
+ },
+ "documents_total": 6,
+ "source_words_total": 14484,
+ "direction": "pivot_to_low_resource",
+ "synthetic_side": "low",
+ "mirrors": "ours (grounded), which generates in the opposite direction"
+}

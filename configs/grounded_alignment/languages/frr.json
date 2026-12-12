@@ -1,0 +1,26 @@
+{
+ "code": "frr",
+ "name": "Northern Frisian",
+ "autonym": "Nordfriisk",
+ "glottolog_name": "Northern Frisian",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "North Frisian is a group of dialects, several with their own separate orthography — Mooring, Fering-Öömrang, Söl'ring, Halligen Frisian.",
+  "The written forms are not interchangeable; keep whichever the page uses."
+ ],
+ "target_languages": [
+  "en",
+  "de"
+ ],
+ "evidence_languages": [
+  "en",
+  "de",
+  "af"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "code": "fr",
+ "name": "French",
+ "autonym": "français",
+ "glottolog_name": "French",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Quotation marks «…» with a narrow no-break space inside, decimal comma, a no-break space before : ; ! and ?"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "history": [
+  {
+   "eval_loss": 4.9428863525390625,
+   "eval_runtime": 3.9239,
+   "eval_samples_per_second": 273.452,
+   "eval_steps_per_second": 34.405,
+   "epoch": 2.840909090909091,
+   "step": 250
+  },
+  {
+   "eval_loss": 4.942941665649414,
+   "eval_runtime": 1.0316,
+   "eval_samples_per_second": 1040.09,
+   "eval_steps_per_second": 130.859,
+   "epoch": 3.0,
+   "step": 264
+  }
+ ],
+ "evaluations": 2,
+ "best_eval_loss": 4.9428863525390625,
+ "best_eval_chrf2pp": null,
+ "final_eval_loss": 4.942941665649414,
+ "best_at_fraction": 0.5
+}

@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "note": "Curated parallel corpora and test sets that the large catalogues (FLORES, NTREX, SMOL, sacreBLEU, Tatoeba Challenge) do not list. Each entry records where the resource lives and which ISO 639-3 codes it covers, so a claim in the audit table can be checked against its source. Entries are added only from first-hand inspection of the resource itself.",
+ "benchmarks": [
+  {
+   "id": "parme",
+   "name": "PARME: Parallel Corpora for Low-resourced Middle Eastern Languages",
+   "url": "https://github.com/DOLMA-NLP/PARME",
+   "revision": "6df9269acc75377ed6be3bf2f7966c8e238a62bd",
+   "pivot_languages": ["eng", "fas"],
+   "has_test_split": true,
+   "has_training_split": true,
+   "languages": ["bqi", "glk", "hac", "lki", "mzn", "sdh", "tly", "zza"],
+   "test_sentences_by_language": {"glk": 1000},
+   "counts_measured_from": "Line count of the official datasets/GLK-test.tsv at the pinned revision. The other seven languages have test splits too, but their sizes have not been measured here.",
+   "note": "Human-translated English-Farsi-X sentences for eight under-represented Middle Eastern languages, with official held-out test splits per language. Verified by direct use of the Gilaki test split in this repository."
+  },
+  {
+   "id": "xsid",
+   "name": "xSID 0.6: Cross-lingual Slot and Intent Detection",
+   "url": "https://github.com/mainlp/xsid",
+   "revision": "761d926c3f2e9f6bea13192d2f39cec1d04d9777",
+   "pivot_languages": ["eng"],
+   "has_test_split": true,
+   "has_training_split": false,
+   "languages": ["ara", "dan", "deu", "bar", "gsw", "nap", "lit", "ind", "ita", "jpn", "kaz", "nld", "srp", "tur", "cmn"],
+   "test_sentences_by_language": {"bar": 500, "gsw": 500, "nap": 500, "lit": 500, "ara": 500, "dan": 500, "deu": 500, "ind": 500, "ita": 500, "jpn": 500, "kaz": 500, "nld": 500, "srp": 500, "tur": 500, "cmn": 500},
+   "dev_sentences_by_language": {"bar": 300, "gsw": 300, "nap": 300, "lit": 300, "ara": 300, "dan": 300, "deu": 300, "ind": 300, "ita": 300, "jpn": 300, "kaz": 300, "nld": 300, "srp": 300, "tur": 300, "cmn": 300},
+   "counts_measured_from": "Count of '# text =' lines in each data/xSID-0.6/<lang>.{test,valid}.conll at the pinned revision. Every language has 500 test and 300 validation utterances. Each record also carries the English source as '# text-en =', so the files are directly usable as English-to-X sentence pairs; the gsw files additionally carry '# text-de ='. The 'de-st' files are South Tyrolean, which has no separate FineWiki wiki, and the 'projectedTrain' files are automatically word-aligned projections rather than human translations, so neither is counted here.",
+   "note": "Human translations of the same 800 English digital-assistant utterances into every listed language, including the niche varieties Bavarian (de-ba), Alemannic/Swiss German (gsw) and Neapolitan (nap). The domain is short spoken commands to a voice assistant, not general prose, so it measures a narrow slice of translation quality. Verified by downloading and counting the files at the pinned revision."
+  },
+  {
+   "id": "nalibasid",
+   "name": "NaLiBaSID: Natural Lithuanian and Bavarian Slot and Intent Detection",
+   "url": "https://github.com/mainlp/NaLiBaSID",
+   "revision": "8d66b9021c06df1ab459636a925e119b2cff20fe",
+   "pivot_languages": ["eng"],
+   "has_test_split": true,
+   "has_training_split": false,
+   "languages": ["bar", "lit"],
+   "supersedes": {"xsid": ["bar", "lit"]},
+   "test_sentences_by_language": {"bar": 1694, "lit": 500},
+   "dev_sentences_by_language": {"bar": 1126, "lit": 300},
+   "counts_measured_from": "Count of '# text:' lines in data/*.conll at the pinned revision. Bavarian is reported from the combined de-ba.xMAS files (1,694 test / 1,126 validation), which are the de-duplicated union of the xSID translations (500/300) and the MASSIVE translations (1,211/809); summing all three would count the same sentences up to twice. Every counted record carries its English source as '# text-en:'. The de-ba.nat file (315 utterances) and lt.nat (327) are natural speaker-produced queries with no English source, so they are not parallel data and are excluded.",
+   "note": "Extends xSID for Bavarian with manual translations of part of MASSIVE, giving the largest English-Bavarian parallel evaluation set found in this audit. Bavarian's xSID portion is the same data as the xSID entry above, so the two overlap and must not be added together. Same voice-assistant domain caveat as xSID. Verified by downloading and counting the files at the pinned revision."
+  }
+ ]
+}

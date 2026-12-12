@@ -1,0 +1,24 @@
+{
+ "code": "nv",
+ "name": "Navajo",
+ "autonym": "Diné bizaad",
+ "glottolog_name": "Navajo",
+ "family": "Athabaskan-Eyak-Tlingit",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Latin alphabet with diacritics that are part of the spelling: an acute accent marks high tone, an ogonek marks a nasal vowel, and ł is a distinct letter.",
+  "The glottal stop is written ʼ (U+02BC). Replacing it with an ASCII apostrophe changes the word and must not be done."
+ ],
+ "target_languages": [
+  "en"
+ ],
+ "evidence_languages": [
+  "en",
+  "ceb"
+ ]
+}

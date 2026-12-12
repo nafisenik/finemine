@@ -1,0 +1,16 @@
+{
+ "code": "id",
+ "name": "Indonesian",
+ "autonym": "Bahasa Indonesia",
+ "glottolog_name": "Standard Indonesian",
+ "family": "Austronesian",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Indonesian uses the plain Latin alphabet with no diacritics. Decimal comma, dot as thousands separator."
+ ]
+}

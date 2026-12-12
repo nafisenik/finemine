@@ -1,0 +1,43 @@
+{
+ "language": "frr",
+ "pivot": "de",
+ "arm": "ours",
+ "model": "zeroshot",
+ "direction": "from_pivot",
+ "trained_on": "from_pivot",
+ "unit": "sentence",
+ "beams": 4,
+ "length_penalty": 1.0,
+ "recipe": {
+  "label_smoothing": 0.0,
+  "dropout": null,
+  "select_on": "loss",
+  "patience": 0,
+  "epochs": 3,
+  "learning_rate": 3e-05,
+  "warmup_steps": 0,
+  "max_steps": 0,
+  "seed": 42
+ },
+ "model_source": "facebook/nllb-200-distilled-600M",
+ "test_pairs": 277,
+ "test_sources": [
+  "tatoeba_challenge"
+ ],
+ "by_test_source": {
+  "tatoeba_challenge": {
+   "pairs": 277,
+   "chrf2pp": 15.310813588589212,
+   "chrf2": 17.147719297858135,
+   "bleu": 0.47961830905296143,
+   "ter": 100.91443500979751,
+   "length_ratio": 1.1558
+  }
+ },
+ "chrf2pp": 15.310813588589212,
+ "chrf2": 17.147719297858135,
+ "bleu": 0.47961830905296143,
+ "ter": 100.91443500979751,
+ "length_ratio": 1.1558,
+ "comet22": null
+}

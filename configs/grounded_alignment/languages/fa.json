@@ -1,0 +1,19 @@
+{
+ "code": "fa",
+ "name": "Persian",
+ "autonym": "فارسی",
+ "glottolog_name": "Iranian Persian",
+ "family": "Indo-European",
+ "script": "Perso-Arabic",
+ "script_names": [
+  "ARABIC"
+ ],
+ "direction": "right to left",
+ "role": "target",
+ "style": [
+  "Right to left. Guillemets «…» for quotations.",
+  "Use the Persian letters ی and ک, never the Arabic ي and ك.",
+  "Use the zero-width non-joiner where Persian requires it, as in می‌شود and plural ‌ها.",
+  "Persian digits ۰-۹ in running text."
+ ]
+}

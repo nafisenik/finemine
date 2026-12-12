@@ -1,0 +1,32 @@
+{
+ "code": "azb",
+ "name": "South Azerbaijani",
+ "autonym": "تۆرکجه",
+ "glottolog_name": "South Azerbaijani",
+ "family": "Turkic",
+ "script": "Perso-Arabic",
+ "script_names": [
+  "ARABIC"
+ ],
+ "direction": "right to left",
+ "role": "source",
+ "orthography": [
+  "South Azerbaijani is written in the Perso-Arabic script, right to left — unlike North Azerbaijani, which uses a Latin alphabet.",
+  "Turkic vowels are written with Persian letters plus vowel signs."
+ ],
+ "pitfalls": [
+  "Never convert the spelling toward Latin-script Azerbaijani: the two orthographies are separate written traditions of related but distinct standards."
+ ],
+ "target_languages": [
+  "en",
+  "az"
+ ],
+ "evidence_languages": [
+  "en",
+  "az",
+  "tr",
+  "kk",
+  "ba",
+  "fa"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "dev": {
+  "evaluations": 6,
+  "best_eval_loss": 3.8858628273010254,
+  "best_eval_chrf2pp": 16.961659294777494,
+  "final_eval_loss": 4.285908222198486
+ },
+ "base": "google/gemma-4-12B-it",
+ "model": "gemma_lora",
+ "direction": "to_pivot",
+ "trained_directions": [
+  "to_pivot"
+ ],
+ "adapter": "lora",
+ "train_pairs": 9645,
+ "epochs": 12.0,
+ "learning_rate": 3e-05,
+ "lora_learning_rate": 3e-05,
+ "lora_rank": 16,
+ "select_on": "loss",
+ "gradient_checkpointing": true,
+ "group_by_length": true,
+ "effective_batch": 32,
+ "patience": 5,
+ "seed": 42,
+ "seconds": 4522.1,
+ "train_loss": 0.7974077084859212,
+ "gpu": "NVIDIA H200 NVL",
+ "cuda_visible_devices": "0"
+}

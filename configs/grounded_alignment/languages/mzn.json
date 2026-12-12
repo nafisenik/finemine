@@ -1,0 +1,32 @@
+{
+ "code": "mzn",
+ "name": "Mazanderani",
+ "autonym": "مازِرونی",
+ "glottolog_name": "Mazanderani",
+ "family": "Indo-European",
+ "script": "Perso-Arabic",
+ "script_names": [
+  "ARABIC"
+ ],
+ "direction": "right to left",
+ "role": "source",
+ "orthography": [
+  "Perso-Arabic script, right to left, Persian letter inventory with vowel marking Persian itself omits.",
+  "Eastern Arabic-Indic digits ۰-۹ are normal."
+ ],
+ "pitfalls": [
+  "Closely related to Gilaki; the two are often mutually intelligible in writing but are distinct languages."
+ ],
+ "target_languages": [
+  "en",
+  "fa"
+ ],
+ "evidence_languages": [
+  "en",
+  "fa",
+  "es",
+  "tg",
+  "ku",
+  "ckb"
+ ]
+}

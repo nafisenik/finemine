@@ -1,0 +1,17 @@
+{
+ "code": "pa",
+ "name": "Punjabi",
+ "autonym": "ਪੰਜਾਬੀ",
+ "glottolog_name": "Eastern Panjabi",
+ "family": "Indo-European",
+ "script": "Gurmukhi",
+ "script_names": [
+  "GURMUKHI"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Punjabi Wikipedia and this target are written in the Gurmukhi script.",
+  "Punjabi in Pakistan is written in Shahmukhi, a Perso-Arabic script. A Saraiki source is written in a Shahmukhi-like script, so translating it into Punjabi means a script change, not a transliteration."
+ ]
+}

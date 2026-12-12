@@ -1,0 +1,29 @@
+{
+ "code": "bat_smg",
+ "name": "Samogitian",
+ "autonym": "žemaitėška",
+ "glottolog_name": "Samogitian",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Samogitian is written with a Lithuanian-based alphabet extended with further vowel letters and length marks.",
+  "It is treated as a dialect of Lithuanian by some authorities and as a separate language by others; its written form differs from standard Lithuanian."
+ ],
+ "target_languages": [
+  "en",
+  "lt"
+ ],
+ "evidence_languages": [
+  "en",
+  "lt",
+  "bg",
+  "be",
+  "lv",
+  "zh_min_nan"
+ ]
+}

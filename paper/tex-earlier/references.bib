@@ -1,0 +1,804 @@
+% Related work for the grounded-alignment project. First pass, 2026-11-27.
+%
+% Entries marked UNVERIFIED were taken from search-result summaries rather than from the paper
+% itself; confirm the identifier, venue and author list before citing. Entries without that
+% note were read at least in part from the primary source.
+
+% ---------------------------------------------------------------- document-level and grounded
+
+@misc{post2023escaping,
+  title        = {Escaping the sentence-level paradigm in machine translation},
+  author       = {Post, Matt and Junczys-Dowmunt, Marcin},
+  year         = {2023},
+  eprint       = {2304.12959},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CL},
+  annote       = {Argues the document is the natural unit of translation and that MT remains
+                  stuck in a sentence-level paradigm. Supports our paragraph unit}
+}
+
+@inproceedings{karpinska2023llm,
+  title     = {Large Language Models Effectively Leverage Document-Level Context for
+               Literary Translation, but Critical Errors Persist},
+  author    = {Karpinska, Marzena and Iyyer, Mohit},
+  booktitle = {Proceedings of the Eighth Conference on Machine Translation (WMT)},
+  year      = {2023},
+  url       = {https://aclanthology.org/2023.wmt-1.41/},
+  annote    = {Human evaluation over 18 pairs: translating a paragraph at once beats
+               sentence-by-sentence}
+}
+
+@misc{contextsurvey2025,
+  title        = {Beyond the Sentence: A Survey on Context-Aware Machine Translation with
+                  Large Language Models},
+  year         = {2025},
+  eprint       = {2506.07583},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Survey; notes whole-document-in-one-turn works best and that
+                  previously-translated context propagates errors}
+}
+
+@inproceedings{merx2024mambai,
+  title     = {Low-Resource Machine Translation through Retrieval-Augmented LLM Prompting:
+               A Study on the Mambai Language},
+  author    = {Merx, Raphael and Mahmudi, Aso and Langford, Katrina and
+               de Araujo, Leo Alberto and Vylomova, Ekaterina},
+  booktitle = {Proceedings of the 2nd Workshop on Resources and Technologies for
+               Indigenous, Endangered and Lesser-Resourced Languages (EURALI)},
+  year      = {2024},
+  url       = {https://aclanthology.org/2024.eurali-1.1/},
+  annote    = {Retrieval of dictionary entries and parallel sentences into the prompt.
+               Conditions inference, not data generation}
+}
+
+@inproceedings{court2024shortcomings,
+  title     = {Shortcomings of LLMs for Low-Resource Translation: Retrieval and
+               Understanding are Both the Problem},
+  author    = {Court, Sara and Elsner, Micha},
+  booktitle = {Proceedings of the Ninth Conference on Machine Translation (WMT)},
+  year      = {2024},
+  eprint    = {2406.15625},
+  archiveprefix = {arXiv},
+  annote    = {Into-low-resource is much harder than out of it; separates retrieval failure
+               from comprehension failure}
+}
+
+@misc{contextvolume2026,
+  title        = {Context Volume Drives Performance: Tackling Domain Shift in Extremely
+                  Low-Resource Translation via RAG},
+  year         = {2026},
+  eprint       = {2601.09982},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Context volume matters more than the retrieval algorithm}
+}
+
+@misc{ragcracks2025,
+  title        = {Exposing the Cracks: Vulnerabilities of Retrieval-Augmented
+                  LLM-based Machine Translation},
+  year         = {2025},
+  eprint       = {2510.00829},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Noisy retrieved context degrades translation. Relevant to our
+                  rule that evidence may inform wording but never supply content}
+}
+
+% ------------------------------------------------------------------------ bitext mining
+
+@inproceedings{schwenk2021wikimatrix,
+  author    = {Schwenk, Holger and Chaudhary, Vishrav and Sun, Shuo and Gong, Hongyu and
+              Guzm{\'a}n, Francisco},
+  title     = {{W}iki{M}atrix: Mining 135{M} Parallel Sentences in 1620 Language Pairs from
+              {W}ikipedia},
+  booktitle = {Proceedings of the 16th Conference of the {E}uropean Chapter of the
+              {A}ssociation for {C}omputational {L}inguistics: Main Volume},
+  pages     = {1351--1361},
+  month     = apr,
+  year      = {2021},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2021.eacl-main.115/},
+  doi       = {10.18653/v1/2021.eacl-main.115},
+  annote    = {Explicitly does NOT use interlanguage links; searches all articles per
+              language with LASER. The direct methodological contrast with our approach.
+              Notes small Wikipedias yield very little}
+}
+
+@inproceedings{schwenk2019ccmatrix,
+  author    = {Schwenk, Holger and Wenzek, Guillaume and Edunov, Sergey and Grave, Edouard
+              and Joulin, Armand and Fan, Angela},
+  title     = {{CCM}atrix: Mining Billions of High-Quality Parallel Sentences on the Web},
+  booktitle = {Proceedings of the 59th Annual Meeting of the {A}ssociation for
+              {C}omputational {L}inguistics and the 11th International Joint Conference on
+              Natural Language Processing (Volume 1: Long Papers)},
+  pages     = {6490--6500},
+  month     = aug,
+  year      = {2021},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2021.acl-long.507/},
+  doi       = {10.18653/v1/2021.acl-long.507}
+}
+
+@inproceedings{smith2013dirt,
+  author    = {Smith, Jason R. and Saint-Amand, Herve and Plamada, Magdalena and Koehn,
+              Philipp and Callison-Burch, Chris and Lopez, Adam},
+  title     = {Dirt Cheap Web-Scale Parallel Text from the {C}ommon {C}rawl},
+  booktitle = {Proceedings of the 51st Annual Meeting of the {A}ssociation for
+              {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {1374--1383},
+  month     = aug,
+  year      = {2013},
+  address   = {Sofia, Bulgaria},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/P13-1135/},
+  annote    = {READ. Table 12 compares +Wikipedia-mined against +web-mined over a Europarl
+              baseline for es-en: 28.03/37.82/49.34 against 28.50/41.07/51.13 on
+              WMT10/Tatoeba/Fisher. Web wins on all three, by most out of domain. NOT
+              size-matched. Anticipates the direction of our block 30}
+}
+
+@inproceedings{rasooli2021wikily,
+  title     = {``Wikily'' Supervised Neural Translation Tailored to Cross-Lingual Tasks},
+  author    = {Rasooli, Mohammad Sadegh and Callison-Burch, Chris and
+               Wijaya, Derry Tanti},
+  booktitle = {Proceedings of the 2021 Conference on Empirical Methods in Natural
+               Language Processing (EMNLP)},
+  year      = {2021},
+  url       = {https://aclanthology.org/2021.emnlp-main.124/},
+  annote    = {Nearest prior art to the grounding idea: uses first sentences, titles of
+               linked pages and image captions from Wikipedia as seed supervision. Beats
+               supervised models with back-translation in low-resource settings. READ IN FULL}
+}
+
+@misc{fan2021beyond,
+  title        = {Beyond English-Centric Multilingual Machine Translation},
+  author       = {Fan, Angela and Bhosale, Shruti and Schwenk, Holger and Ma, Zhiyi and
+                  El-Kishky, Ahmed and Goyal, Siddharth and others},
+  year         = {2020},
+  eprint       = {2010.11125},
+  archiveprefix = {arXiv},
+  annote       = {M2M-100. CCAligned pre-selects document pairs then mines within them,
+                  which is closer to our setup than WikiMatrix's global mining}
+}
+
+@misc{contrastivebitext2022,
+  author        = {Tan, Weiting and Koehn, Philipp},
+  title         = {Bitext Mining for Low-Resource Languages via Contrastive Learning},
+  year          = {2022},
+  eprint        = {2208.11194},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2208.11194},
+  annote        = {Verified against the arXiv API 2026-11-28: title, both authors and the
+                  2022 date match. Not in the ACL Anthology, so arXiv is the record.
+                  Multiple-negatives ranking loss; improves ParaCrawl bitext on Khmer and
+                  Pashto.}
+}
+
+% --------------------------------------------------- synthetic and machine-translated corpora
+
+@misc{penedo2026finetranslations,
+  author       = {Penedo, Guilherme and Kydl{\'i}{\v{c}}ek, Hynek and
+                  Kargaran, Amir Hossein and von Werra, Leandro},
+  title        = {{FineTranslations}},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  url          = {https://huggingface.co/datasets/HuggingFaceFW/finetranslations},
+  annote       = {No accompanying paper, so the dataset card is the record. Over 1T tokens,
+                  500+ languages into English, translated from FineWeb2 with Gemma3 27B.
+                  Source of the finetrans_* arms. Distinct from FineWiki.}
+}
+
+@misc{paralleldata2026,
+  title        = {How to Use Parallel Data for Multilingual Pretraining},
+  year         = {2026},
+  eprint       = {2610.28838},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Uses FineTranslations. CHECK whether it ablates source domain --
+                  if so it anticipates our block 30}
+}
+
+@misc{translationese2026,
+  title        = {Dialects of Translationese Shape Language Model Learning},
+  year         = {2026},
+  eprint       = {2602.16469},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Trains on English translated from 24 languages via
+                  FineTranslations; cautions that into-English translation is an upper bound
+                  on translated-data quality. CHECK for a source-domain ablation}
+}
+
+@inproceedings{scalinglowresource2025,
+  author    = {de Gibert, Ona and Attieh, Joseph and Vahtola, Teemu and Aulamo, Mikko and Li,
+              Zihao and V{\'a}zquez, Ra{\'u}l and Hu, Tiancheng and Tiedemann, J{\"o}rg},
+  title     = {Scaling Low-Resource {MT} via Synthetic Data Generation with {LLM}s},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language
+              Processing},
+  pages     = {27674--27692},
+  month     = nov,
+  year      = {2025},
+  address   = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.emnlp-main.1408/},
+  doi       = {10.18653/v1/2025.emnlp-main.1408},
+  annote    = {Author list, venue, pages and DOI verified 2026-11-27. Document-level
+              synthetic corpus by forward-translating English Europarl into seven
+              low-resource languages, extended by pivoting to 147 pairs. Releases SynOPUS.
+              Reports +20.63 chrF fine-tuning Llama-3B, and a 60M model trained only on
+              synthetic data beating NLLB-1.3B on English--Georgian. Closest prior art on
+              method; compares against HPLT, not against mining. UNVERIFIED: the generator
+              model (previously recorded here as GPT-4o)}
+}
+
+@inproceedings{topxgen2025,
+  author    = {Zebaze, Armel Randy and Sagot, Beno{\^i}t and Bawden, Rachel},
+  title     = {{T}op{XG}en: Topic-Diverse Parallel Data Generation for Low-Resource Machine
+              Translation},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2025},
+  pages     = {22358--22381},
+  month     = nov,
+  year      = {2025},
+  address   = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.findings-emnlp.1217/},
+  doi       = {10.18653/v1/2025.findings-emnlp.1217},
+  annote    = {Author list verified 2026-11-27 (Inria). Gemma-3-27B-It generates
+              topic-diverse text in the low-resource language from 67,573 Wikipedia
+              topics; NLLB-200-3.3B back-translates it. Ten languages. Unlike ours, the
+              low-resource side is model-written rather than existing human text}
+}
+
+@inproceedings{sennrich2016backtranslation,
+  author    = {Sennrich, Rico and Haddow, Barry and Birch, Alexandra},
+  title     = {Improving Neural Machine Translation Models with Monolingual Data},
+  booktitle = {Proceedings of the 54th Annual Meeting of the {A}ssociation for
+              {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {86--96},
+  month     = aug,
+  year      = {2016},
+  address   = {Berlin, Germany},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/P16-1009/},
+  doi       = {10.18653/v1/P16-1009}
+}
+
+@inproceedings{edunov2018understanding,
+  author    = {Edunov, Sergey and Ott, Myle and Auli, Michael and Grangier, David},
+  title     = {Understanding Back-Translation at Scale},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language
+              Processing},
+  pages     = {489--500},
+  month     = {oct-nov},
+  year      = {2018},
+  address   = {Brussels, Belgium},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/D18-1045/},
+  doi       = {10.18653/v1/D18-1045}
+}
+
+@misc{backtranslationstillmatters2026,
+  title        = {Back-Translation Still Matters: Leveraging Monolingual Data for
+                  Low-Resource Machine Translation with LLMs},
+  year         = {2026},
+  eprint       = {2610.18818},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED}
+}
+
+@inproceedings{lin2025construction,
+  author    = {Lin, Peiqin and Thaler, Marion and Goschala, Daniela and Kargaran, Amir
+              Hossein and Liu, Yihong and Martins, Andr{\'e} F. T. and Sch{\"u}tze, Hinrich},
+  title     = {Construction-Based Reduction of Translationese for Low-Resource Languages: A
+              Pilot Study on {B}avarian},
+  booktitle = {Proceedings of the 7th Workshop on Research in Computational Linguistic
+              Typology and Multilingual {NLP}},
+  pages     = {114--121},
+  month     = aug,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.sigtyp-1.13/},
+  doi       = {10.18653/v1/2025.sigtyp-1.13},
+  annote    = {The source of our lin\_blind arm: 22,564 Bavarian-English-German parallel
+              documents, Bavarian Wikipedia translated with GPT-4. Their contribution is
+              inflating a Bavarian-specific construction to reduce translationese.
+              Dataset: cis-lmu/bavarian\_to\_english. Code: github.com/cisnlp/BayernGPT}
+}
+
+% --------------------------------------------------------------- quality against quantity
+
+@inproceedings{vannoord2025quality,
+  author    = {van Noord, Rik and Espl{\`a}-Gomis, Miquel and Chichirau, Malina and
+              Ram{\'i}rez-S{\'a}nchez, Gema and Toral, Antonio},
+  title     = {Quality Beyond A Glance: Revealing Large Quality Differences Between
+              Web-Crawled Parallel Corpora},
+  booktitle = {Proceedings of the 31st International Conference on Computational Linguistics},
+  pages     = {1824--1838},
+  month     = jan,
+  year      = {2025},
+  address   = {Abu Dhabi, UAE},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.coling-main.124/},
+  annote    = {READ. MaCoCu, ParaCrawl, CCMatrix, CCAligned over 11 pairs. The
+              size-controlled condition takes "a randomly selected subset of each corpus
+              that is equal to MaCoCu-V2" -- i.e. matched on SENTENCE PAIRS, with tokens
+              reported separately in Table 1. Cleaner corpora win once size is controlled;
+              noisier ones win at full size. The methodological benchmark for our
+              ours\_matched\_* arms, and exposed to the same granularity confound}
+}
+
+@article{kreutzer2022quality,
+  title   = {Quality at a Glance: An Audit of Web-Crawled Multilingual Datasets},
+  author  = {Kreutzer, Julia and Caswell, Isaac and Wang, Lisa and Wahab, Ahsan and
+             van Esch, Daan and others},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {10},
+  year    = {2022},
+  url     = {https://aclanthology.org/2022.tacl-1.4/},
+  annote  = {The audit that established how much low-resource web-crawled data is mislabelled
+             or not parallel at all}
+}
+
+@misc{qualitydoesmatter2024,
+  title        = {Quality Does Matter: A Detailed Look at the Quality and Utility of
+                  Web-Mined Parallel Corpora},
+  year         = {2024},
+  eprint       = {2402.07446},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Reports CCMatrix has many untranslated pairs, WikiMatrix many
+                  partial sentences, CCAligned many concatenated product lists}
+}
+
+@inproceedings{khayrallah2018impact,
+  title     = {On the Impact of Various Types of Noise on Neural Machine Translation},
+  author    = {Khayrallah, Huda and Koehn, Philipp},
+  booktitle = {Proceedings of the 2nd Workshop on Neural Machine Translation and Generation},
+  year      = {2018},
+  url       = {https://aclanthology.org/W18-2709/}
+}
+
+@inproceedings{ahmadi2025literary,
+  title     = {Literary Translations and Synthetic Data for Machine Translation of
+               Low-resourced Middle Eastern Languages},
+  author    = {Ahmadi, Sina and Hameed, Razhan and Sennrich, Rico},
+  booktitle = {Proceedings of the 22nd International Conference on Spoken Language
+               Translation (IWSLT)},
+  year      = {2025},
+  pages     = {110--118},
+  doi       = {10.18653/v1/2025.iwslt-1.10},
+  url       = {https://aclanthology.org/2025.iwslt-1.10/},
+  annote    = {Same languages as ours. "Corpus quality consistently outperforms quantity as a
+               determinant of translation accuracy"; the small manually-aligned set gave the
+               largest gains. Code: github.com/DOLMA-NLP/bitext-mining}
+}
+
+@misc{dataselect2025,
+  title        = {Improving Translation Quality by Selecting Better Data for LLM
+                  Fine-Tuning: A Comparative Analysis},
+  year         = {2025},
+  eprint       = {2512.11388},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Japanese-English; semantic selectors beat lexical ones, and a
+                  <3% change in the selected subset moved results substantially}
+}
+
+@misc{recipe2024parallel,
+  title        = {A Recipe of Parallel Corpora Exploitation for Multilingual Large
+                  Language Models},
+  year         = {2024},
+  eprint       = {2407.00436},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. As few as 10K high-quality parallel sentences help substantially}
+}
+
+@misc{pretrained2022hope,
+  title        = {Pre-Trained Multilingual Sequence-to-Sequence Models: A Hope for
+                  Low-Resource Language Translation?},
+  year         = {2022},
+  eprint       = {2203.08850},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. In-domain training beats mismatched domain consistently;
+                  Common-Crawl-trained models often do better on domain-specific test sets
+                  than open-domain ones}
+}
+
+% ------------------------------------------------------- our languages, test sets and metrics
+
+@inproceedings{ahmadi2025parme,
+  author    = {Ahmadi, Sina and Sennrich, Rico and Karami, Erfan and Marani, Ako and
+              Fekrazad, Parviz and Baghban, Gholamreza Akbarzadeh and Hadi, Hanah and
+              Heidari, Semko and Dogan, Mah{\^i}r and Asadi, Pedram and Bashir, Dashne and
+              Ghodrati, Mohammad Amin and Amini, Kourosh and Ashourinezhad, Zeynab and
+              Baladi, Mana and Ezzati, Farshid and Ghasemifar, Alireza and Hosseinpour,
+              Daryoush and Abbaszadeh, Behrooz and Hassanpour, Amin and Hamaamin, Bahaddin
+              Jalal and Hama, Saya Kamal and Mousavi, Ardeshir and Hussein, Sarko Nazir and
+              Nejadgholi, Isar and {\"O}lmez, Mehmet and Osmanpour, Horam and Ramezani,
+              Rashid Roshan and Aziz, Aryan Sediq and Salehi Sheikhalikelayeh, Ali and
+              Yadegari, Mohammadreza and Yadegari, Kewyar and Roodsari, Sedighe Zamani},
+  title     = {{PARME}: Parallel Corpora for Low-Resourced {M}iddle {E}astern Languages},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for
+              {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {30032--30053},
+  month     = jul,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.acl-long.1451/},
+  doi       = {10.18653/v1/2025.acl-long.1451},
+  annote    = {Our glk and mzn test sets and our `human` arm. Eight varieties including
+              Gilaki, Mazanderani, Zazaki, Southern Kurdish, Hawrami, Laki, Luri
+              Bakhtiari, Talysh. ~45 volunteers over 10 weeks, at least two translators
+              checking each. Repo: github.com/DOLMA-NLP/PARME. VERIFY the full author list
+              before citing}
+}
+
+@inproceedings{caswell2025smol,
+  author    = {Caswell, Isaac and Nielsen, Elizabeth and Luo, Jiaming and Cherry, Colin and
+              Kovacs, Geza and Shemtov, Hadar and Talukdar, Partha and Tewari, Dinesh and
+              Diane, Baba Mamadi and Diane, Djibrila and Ciss{\'e}, Solo Farabado and
+              Doumbouya, Koulako Moussa and Ferrante, Edoardo and Guasoni, Alessandro and
+              Homan, Christopher and Keita, Mamadou K. and DebBarma, Sudhamoy and Kuzhuget,
+              Ali and Anugraha, David and Shulthan Habibi, Muhammad Ravi and Ahmadi, Sina
+              and Munthali, Anthony and Lau, Jonathan Mingfei and Eng, Jonathan},
+  title     = {{SMOL}: Professionally Translated Parallel Data for 115 Under-represented
+              Languages},
+  booktitle = {Proceedings of the Tenth Conference on Machine Translation},
+  pages     = {1103--1123},
+  month     = nov,
+  year      = {2025},
+  address   = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.wmt-1.85/},
+  doi       = {10.18653/v1/2025.wmt-1.85},
+  annote    = {Our smolsent record format and the glk test portion. Professionally
+              translated WEB data, unlike FLORES (Wikipedia) or Europarl/UDHR}
+}
+
+@inproceedings{federmann2022ntrex,
+  author    = {Federmann, Christian and Kocmi, Tom and Xin, Ying},
+  title     = {{NTREX}-128 {--} News Test References for {MT} Evaluation of 128 Languages},
+  booktitle = {Proceedings of the First Workshop on Scaling Up Multilingual Evaluation},
+  pages     = {21--24},
+  month     = nov,
+  year      = {2022},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2022.sumeval-1.4/},
+  doi       = {10.18653/v1/2022.sumeval-1.4}
+}
+
+@misc{nllb2022,
+  author        = {{NLLB Team} and Costa-juss{\`a}, Marta R. and Cross, James and
+                  {\c{C}}elebi, Onur and Elbayad, Maha and Heafield, Kenneth and
+                  Heffernan, Kevin and Kalbassi, Elahe and Lam, Janice and Licht, Daniel
+                  and Maillard, Jean and Sun, Anna and Wang, Skyler and Wenzek, Guillaume
+                  and Youngblood, Al and Akula, Bapi and Barrault, Loic and Mejia-Gonzalez,
+                  Gabriel and Hansanti, Prangthip and Hoffman, John and Jarrett, Semarley
+                  and Sadagopan, Kaushik Ram and Rowe, Dirk and Spruit, Shannon and
+                  Tran, Chau and Andrews, Pierre and Ayan, Necip Fazil and Bhosale, Shruti
+                  and Edunov, Sergey and Fan, Angela and Gao, Cynthia and Goswami, Vedanuj
+                  and Guzm{\'a}n, Francisco and Koehn, Philipp and Mourachko, Alexandre
+                  and Ropers, Christophe and Saleem, Safiyyah and Schwenk, Holger and
+                  Wang, Jeff},
+  title         = {No Language Left Behind: Scaling Human-Centered Machine Translation},
+  year          = {2022},
+  eprint        = {2207.04672},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2207.04672},
+  annote        = {Verified against the arXiv API 2026-11-28: 39 author entries, the first
+                  being the corporate name NLLB Team, all reproduced here.}
+}
+
+@inproceedings{kargaran2023glotlid,
+  author    = {Kargaran, Amir Hossein and Imani, Ayyoob and Yvon, Fran{\c{c}}ois and
+              Schuetze, Hinrich},
+  title     = {{G}lot{LID}: Language Identification for Low-Resource Languages},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2023},
+  pages     = {6155--6218},
+  month     = dec,
+  year      = {2023},
+  address   = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2023.findings-emnlp.410/},
+  doi       = {10.18653/v1/2023.findings-emnlp.410},
+  annote    = {The filter behind our FINETRANS\_MIN\_SCORE = 0.90. Covers 1665 languages;
+              GlotLID-C is 289M sentences over 1832 ISO 639-3 codes}
+}
+
+@inproceedings{ahmadi2023script,
+  title     = {Script Normalization for Unconventional Writing of Under-Resourced
+               Languages in Bilingual Communities},
+  author    = {Ahmadi, Sina and Anastasopoulos, Antonios},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for
+               Computational Linguistics (ACL)},
+  year      = {2023},
+  url       = {https://aclanthology.org/2023.acl-long.809/},
+  annote    = {Covers Mazanderani and Gilaki written in Persian script. Frames script
+               normalisation as MT. Relevant to our orthographic preprocessing}
+}
+
+@inproceedings{indoiranian2025inclusive,
+  title     = {Towards Inclusive NLP: Evaluating LLMs on Low-Resource Indo-Iranian
+               Languages},
+  booktitle = {NeurIPS 2025},
+  year      = {2025},
+  url       = {https://openreview.net/pdf?id=WeHfpYOJMi},
+  annote    = {UNVERIFIED author list. Evaluates LLMs on Mazanderani, Gilaki and Ossetian.
+               Documents dialect confusion and cultural mistranslation as failure modes}
+}
+
+@inproceedings{vandergoot2021xsid,
+  author    = {van der Goot, Rob and Sharaf, Ibrahim and Imankulova, Aizhan and
+              {\"U}st{\"u}n, Ahmet and Stepanovi{\'c}, Marija and Ramponi, Alan and
+              Khairunnisa, Siti Oryza and Komachi, Mamoru and Plank, Barbara},
+  title     = {From Masked Language Modeling to Translation: Non-{E}nglish Auxiliary Tasks
+              Improve Zero-shot Spoken Language Understanding},
+  booktitle = {Proceedings of the 2021 Conference of the {N}orth {A}merican Chapter of the
+              {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies},
+  pages     = {2479--2497},
+  month     = jun,
+  year      = {2021},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2021.naacl-main.197/},
+  doi       = {10.18653/v1/2021.naacl-main.197},
+  annote    = {xSID, our bar/gsw/nap test data}
+}
+
+@inproceedings{popovic2017chrfpp,
+  author    = {Popovi{\'c}, Maja},
+  title     = {chr{F}++: words helping character n-grams},
+  booktitle = {Proceedings of the Second Conference on Machine Translation},
+  pages     = {612--618},
+  month     = sep,
+  year      = {2017},
+  address   = {Copenhagen, Denmark},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/W17-4770/},
+  doi       = {10.18653/v1/W17-4770},
+  annote    = {Our headline metric. word\_order=2. Distinct from plain chrF (Popovic 2015)}
+}
+
+@inproceedings{popovic2015chrf,
+  author    = {Popovi{\'c}, Maja},
+  title     = {chr{F}: character n-gram {F}-score for automatic {MT} evaluation},
+  booktitle = {Proceedings of the Tenth Workshop on Statistical Machine Translation},
+  pages     = {392--395},
+  month     = sep,
+  year      = {2015},
+  address   = {Lisbon, Portugal},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/W15-3049/},
+  doi       = {10.18653/v1/W15-3049}
+}
+
+@inproceedings{post2018sacrebleu,
+  author    = {Post, Matt},
+  title     = {A Call for Clarity in Reporting {BLEU} Scores},
+  booktitle = {Proceedings of the Third Conference on Machine Translation: Research Papers},
+  pages     = {186--191},
+  month     = oct,
+  year      = {2018},
+  address   = {Brussels, Belgium},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/W18-6319/},
+  doi       = {10.18653/v1/W18-6319}
+}
+
+@inproceedings{rei2022comet22,
+  author    = {Rei, Ricardo and C. de Souza, Jos{\'e} G. and Alves, Duarte and Zerva,
+              Chrysoula and Farinha, Ana C and Glushkova, Taisiya and Lavie, Alon and
+              Coheur, Luisa and Martins, Andr{\'e} F. T.},
+  title     = {{COMET}-22: Unbabel-{IST} 2022 Submission for the Metrics Shared Task},
+  booktitle = {Proceedings of the Seventh Conference on Machine Translation ({WMT})},
+  pages     = {578--585},
+  month     = dec,
+  year      = {2022},
+  address   = {Abu Dhabi, United Arab Emirates (Hybrid)},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2022.wmt-1.52/},
+  doi       = {10.18653/v1/2022.wmt-1.52},
+  annote    = {The key exists in our scores.json and is null everywhere; not yet run}
+}
+
+@inproceedings{hu2022lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan
+              and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{L}o{RA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {Proceedings of the 10th International Conference on Learning
+              Representations (ICLR)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2106.09685},
+  annote    = {Verified against arXiv 2106.09685 (v2, 2021-06-17), 8 authors. Published at
+              ICLR 2022. Rank 16 on q/k/v/o in our llm_lora and gemma_lora columns.}
+}
+
+@inproceedings{junczysdowmunt2018marian,
+  author    = {Junczys-Dowmunt, Marcin and Grundkiewicz, Roman and Dwojak, Tomasz and Hoang,
+              Hieu and Heafield, Kenneth and Neckermann, Tom and Seide, Frank and Germann,
+              Ulrich and Aji, Alham Fikri and Bogoychev, Nikolay and Martins, Andr{\'e} F.
+              T. and Birch, Alexandra},
+  title     = {{M}arian: Fast Neural Machine Translation in {C}++},
+  booktitle = {Proceedings of {ACL} 2018, System Demonstrations},
+  pages     = {116--121},
+  month     = jul,
+  year      = {2018},
+  address   = {Melbourne, Australia},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/P18-4020/},
+  doi       = {10.18653/v1/P18-4020},
+  annote    = {Our marian arm uses Helsinki-NLP opus-mt checkpoints}
+}
+
+@inproceedings{tiedemann2012opus,
+  author    = {Tiedemann, J{\"o}rg},
+  title     = {Parallel Data, Tools and Interfaces in {OPUS}},
+  booktitle = {Proceedings of the Eighth International Conference on Language Resources and
+              Evaluation ({LREC}'12)},
+  pages     = {2214--2218},
+  month     = may,
+  year      = {2012},
+  address   = {Istanbul, Turkey},
+  publisher = {European Language Resources Association (ELRA)},
+  url       = {https://aclanthology.org/L12-1246/},
+  annote    = {The source of our baseline\_* arms}
+}
+
+@inproceedings{tiedemann2020tatoeba,
+  author    = {Tiedemann, J{\"o}rg},
+  title     = {The Tatoeba Translation Challenge {--} Realistic Data Sets for Low Resource
+              and Multilingual {MT}},
+  booktitle = {Proceedings of the Fifth Conference on Machine Translation},
+  pages     = {1174--1182},
+  month     = nov,
+  year      = {2020},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2020.wmt-1.139/},
+  doi       = {10.18653/v1/2020.wmt-1.139}
+}
+
+% -------------------------------------------------------------------------- contamination
+
+@misc{afromt2021,
+  title        = {AfroMT: Pretraining Strategies and Reproducible Benchmarks for
+                  Translation of 8 African Languages},
+  year         = {2021},
+  eprint       = {2109.04715},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED author list. Measures train/test leakage by 4-gram overlap
+                  (5.01 +/- 2.56% on AfroMT). The method our exact-match screening should be
+                  upgraded to}
+}
+
+@misc{contaminationsurvey2025,
+  title        = {A Survey on Data Contamination for Large Language Models},
+  year         = {2025},
+  eprint       = {2502.14425},
+  archiveprefix = {arXiv},
+  annote       = {UNVERIFIED. Reports contamination has almost no measurable effect for
+                  resource-scarce languages, which bounds the risk for our pairs}
+}
+
+% ---------------------------------------------------------------- pivots and pooling
+
+@article{johnson2017google,
+  title   = {Google's Multilingual Neural Machine Translation System: Enabling Zero-Shot
+             Translation},
+  author  = {Johnson, Melvin and Schuster, Mike and Le, Quoc V. and Krikun, Maxim and
+             Wu, Yonghui and others},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {5},
+  year    = {2017},
+  url     = {https://aclanthology.org/Q17-1024/}
+}
+
+@inproceedings{zoph2016transfer,
+  title     = {Transfer Learning for Low-Resource Neural Machine Translation},
+  author    = {Zoph, Barret and Yuret, Deniz and May, Jonathan and Knight, Kevin},
+  booktitle = {Proceedings of the 2016 Conference on Empirical Methods in Natural
+               Language Processing (EMNLP)},
+  year      = {2016},
+  url       = {https://aclanthology.org/D16-1163/}
+}
+
+@inproceedings{kim2019pivot,
+  title     = {Pivot-based Transfer Learning for Neural Machine Translation between
+               Non-English Languages},
+  author    = {Kim, Yunsu and Petrov, Petre and Petrushkov, Pavel and Khadivi, Shahram and
+               Ney, Hermann},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural
+               Language Processing (EMNLP)},
+  year      = {2019},
+  url       = {https://aclanthology.org/D19-1080/}
+}
+
+@inproceedings{loresmt2022multipivot,
+  title     = {Multiple Pivot Languages and Strategic Decoder Initialization Helps
+               Neural Machine Translation Involving Low Resource Languages},
+  booktitle = {Proceedings of the Fifth Workshop on Technologies for Machine Translation
+               of Low-Resource Languages (LoResMT)},
+  year      = {2022},
+  url       = {https://aclanthology.org/2022.loresmt-1.2/},
+  annote    = {UNVERIFIED author list. +2.03 BLEU from multiple pivots; +3.67 BLEU / +5.94
+               chrF combined with decoder initialisation. The prior art for our
+               ours\_multipivot arm}
+}
+
+@article{haddow2022survey,
+  title   = {Survey of Low-Resource Machine Translation},
+  author  = {Haddow, Barry and Bawden, Rachel and Miceli Barone, Antonio Valerio and
+             Helcl, Jind{\v{r}}ich and Birch, Alexandra},
+  journal = {Computational Linguistics},
+  volume  = {48},
+  number  = {3},
+  year    = {2022},
+  url     = {https://aclanthology.org/2022.cl-3.6/},
+  eprint  = {2109.00486},
+  archiveprefix = {arXiv}
+}
+
+@article{ranathunga2023survey,
+  title   = {Neural Machine Translation for Low-Resource Languages: A Survey},
+  author  = {Ranathunga, Surangika and Lee, En-Shiun Annie and
+             Prifti Skenduli, Marjana and Shekhar, Ravi and Alam, Mehreen and
+             Kaur, Rishemjit},
+  journal = {ACM Computing Surveys},
+  volume  = {55},
+  number  = {11},
+  year    = {2023},
+  eprint  = {2106.15115},
+  archiveprefix = {arXiv}
+}
+
+% ---------------------------------------------------------------- extreme-coverage MT systems
+
+@inproceedings{omnilingual2026,
+  author    = {Alastruey, Belen and Bafna, Niyati and Caciolai, Andrea and Heffernan, Kevin
+              and Kozhevnikov, Artyom and Ropers, Christophe and S{\'a}nchez, Eduardo and
+              Saint-James, Charles-{\'E}ric and Tsiamas, Ioannis and Cao, Xiang Tony and
+              Cheng, Chierh and Chuang, Joe and Duquenne, Paul-Ambroise and Duppenthaler,
+              Mark and Gao, Cynthia and Huguet Cabot, Pere-Llu{\'i}s and Janeiro, Jo{\~a}o
+              Maria and Maillard, Jean and Mejia-Gonzalez, Gabriel Eduardo and Schwenk,
+              Holger and Toledo, Edan and Turkatenko, Arina and Ventayol-Boada, Albert and
+              Arikapudi, Ravi and Ekberg, Nathanial Paul and Moritz, Rashel and Mourachko,
+              Alexandre and Parimi, Surya and Williamson, Mary and Yates, Shireen and Dale,
+              David and Costa-juss{\`a}, Marta R.},
+  title     = {Omnilingual {MT}: Machine Translation for 1,600 Languages},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language
+              Processing},
+  pages     = {29177--29200},
+  month     = oct,
+  year      = {2026},
+  address   = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2026.emnlp-main.1280/},
+  doi       = {10.18653/2026.emnlp-main.1280},
+  annote    = {FAIR at Meta; v3, 2026-05-07, CC BY-SA 4.0. Read from the PDF. Their Table
+              4.1 is the external corroboration of our coverage claim: mining yielded
+              ~100K sentences over ~60 languages, against ~600M over ~1600 for the Bible
+              and ~135M over >2000 for backtranslation. Section 4.2.2 adopts *global*
+              mining and names *hierarchical* mining (document pairs first, then align
+              within) as the alternative it declines, which is the branch we take. Section
+              4.2.3 names non-English and same-family pivots as future work, which is our
+              pivot rule. Also the source of the "generation bottleneck" framing our
+              from-pivot results speak to}
+}
+
+@misc{bouquet2025,
+  title        = {{BOUQuET}: Benchmark and Open initiative for Universal Quality
+                  Evaluation in Translation},
+  author       = {{Omnilingual MT Team}},
+  year         = {2025},
+  eprint       = {2502.04314},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CL},
+  annote       = {UNVERIFIED author list and title wording; taken from the dataset card at
+                  huggingface.co/datasets/facebook/bouquet and from the description in
+                  omnilingual2026, not from the paper. Handcrafted by linguists in eight
+                  languages and translated into English plus 270 further languoids,
+                  CC-BY-4.0. Checked against our five languages: bar, frr, glk, mzn and
+                  gsw are all absent, and the listed "als" is Tosk Albanian under ISO
+                  639-3 rather than Wikipedia's Alemannic}
+}

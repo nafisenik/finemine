@@ -1,0 +1,86 @@
+{
+  "what": "The Section 1 counts, reduced out of the corpora so the paper's numbers can be checked without carrying 4.7 GB of corpus text. Every figure here is a count over the release named below; nothing is rounded or re-derived. Rebuild with scripts/extract_intro_counts.py.",
+  "baseline_release": "baseline_20261122T074107Z",
+  "audit_release": "finewiki_audit_20261115T012342Z",
+  "human_corpus_types": [
+    "crowd_sentences",
+    "human_prose"
+  ],
+  "languages": {
+    "bar": {
+      "public_records": 331218,
+      "human_written_records": 40,
+      "wikimedia_mined_pairs": 4872,
+      "records_by_corpus_type": {
+        "entity_list": 167242,
+        "auto_mined": 98712,
+        "llm_translated": 62681,
+        "ui_strings": 2543,
+        "crowd_sentences": 40
+      },
+      "finewiki_articles": 23542,
+      "wikipedia_articles_live": 27253,
+      "glottocode": "bava1246",
+      "family_id": "indo1319"
+    },
+    "als": {
+      "public_records": 122481,
+      "human_written_records": 71,
+      "wikimedia_mined_pairs": 2825,
+      "records_by_corpus_type": {
+        "llm_translated": 108540,
+        "ui_strings": 11045,
+        "auto_mined": 2825,
+        "crowd_sentences": 71
+      },
+      "finewiki_articles": 29141,
+      "wikipedia_articles_live": 31862,
+      "glottocode": "swis1247",
+      "family_id": "indo1319"
+    },
+    "frr": {
+      "public_records": 4786,
+      "human_written_records": 124,
+      "wikimedia_mined_pairs": 80,
+      "records_by_corpus_type": {
+        "ui_strings": 4582,
+        "crowd_sentences": 124,
+        "auto_mined": 80
+      },
+      "finewiki_articles": 18723,
+      "wikipedia_articles_live": 21650,
+      "glottocode": "nort2626",
+      "family_id": "indo1319"
+    },
+    "glk": {
+      "public_records": 4701,
+      "human_written_records": 0,
+      "wikimedia_mined_pairs": 694,
+      "records_by_corpus_type": {
+        "llm_translated": 3024,
+        "ui_strings": 983,
+        "auto_mined": 694
+      },
+      "finewiki_articles": 47607,
+      "wikipedia_articles_live": 48311,
+      "glottocode": "gila1241",
+      "family_id": "indo1319"
+    },
+    "mzn": {
+      "public_records": 5654,
+      "human_written_records": 0,
+      "wikimedia_mined_pairs": 3266,
+      "records_by_corpus_type": {
+        "auto_mined": 3266,
+        "ui_strings": 2388
+      },
+      "finewiki_articles": 63403,
+      "wikipedia_articles_live": 76236,
+      "glottocode": "maza1291",
+      "family_id": "indo1319"
+    }
+  },
+  "five_language_public_records": 468840,
+  "five_language_human_written_records": 235,
+  "five_language_human_share": 0.000501
+}

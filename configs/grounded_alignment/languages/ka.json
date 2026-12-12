@@ -1,0 +1,16 @@
+{
+ "code": "ka",
+ "name": "Georgian",
+ "autonym": "ქართული",
+ "glottolog_name": "Georgian",
+ "family": "Kartvelian",
+ "script": "Georgian (Mkhedruli)",
+ "script_names": [
+  "GEORGIAN"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "Georgian Mkhedruli has no letter case. Quotation marks „…“."
+ ]
+}

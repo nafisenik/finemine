@@ -1,0 +1,16 @@
+{
+ "code": "az",
+ "name": "Azerbaijani",
+ "autonym": "azərbaycanca",
+ "glottolog_name": "North Azerbaijani",
+ "family": "Turkic",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "target",
+ "style": [
+  "North Azerbaijani Latin alphabet with ə, ğ, ı, ö, ş, ü and ç. Decimal comma."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "code": "xmf",
+ "name": "Mingrelian",
+ "autonym": "მარგალური",
+ "glottolog_name": "Mingrelian",
+ "family": "Kartvelian",
+ "script": "Georgian (Mkhedruli)",
+ "script_names": [
+  "GEORGIAN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Written in the Georgian Mkhedruli script, which has no letter case.",
+  "Megrelian uses the letters ჸ and ჷ, which modern Georgian does not.",
+  "Romanised Megrelian exists in some corpora but is not the written standard; Georgian script is."
+ ],
+ "pitfalls": [
+  "Megrelian is a separate Kartvelian language, not a dialect of Georgian, and the two are not mutually intelligible."
+ ],
+ "target_languages": [
+  "en",
+  "ka"
+ ],
+ "evidence_languages": [
+  "en",
+  "ka",
+  "sr"
+ ]
+}

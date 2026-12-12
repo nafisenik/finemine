@@ -1,0 +1,45 @@
+# Model weights and checkpoints never belong in this repository. The run tree they come from
+# is 2.9 TB; these patterns are here so a careless copy from the cluster cannot add them.
+**/model/
+**/checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.msgpack
+*.model
+
+# Corpora. The training sets, test sets and baseline corpora live in the project working
+# directory and under sigiranic/ on the Hub, not here. These are anchored to the repository
+# root on purpose: `configs/grounded_alignment/` is configuration, not corpus data, and an
+# unanchored pattern silently swallowed it.
+/dist/
+/cache/
+/data/
+/results/arms/
+/results/baseline_corpus/
+/results/eval_corpus/
+/results/lang_audit/
+/results/lexicon_corpus/
+/results/grounded_alignment/
+
+# Build and editor leftovers
+__pycache__/
+*.pyc
+.DS_Store
+.venv*/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+
+# Credentials, in case anything ever lands next to the code
+hcc.exp
+*.pem
+*.key
+.env

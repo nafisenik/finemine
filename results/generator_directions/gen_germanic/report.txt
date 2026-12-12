@@ -1,0 +1,45 @@
+run gen_germanic, metric chrF++ (one reference)
+
+lang-pivot  test source      direction          n    model     nllb   margin
+als-de      tatoeba_challenge low_to_pivot      72    82.39        -        -
+als-de      tatoeba_challenge pivot_to_low      72    63.55        -        -
+als-de      xsid             low_to_pivot     200    56.06        -        -
+als-de      xsid             pivot_to_low     200    43.07        -        -
+als-en      ntrex            low_to_pivot     200    67.62        -        -
+als-en      ntrex            pivot_to_low     200    47.23        -        -
+als-en      tatoeba_challenge low_to_pivot     200    81.33        -        -
+als-en      tatoeba_challenge pivot_to_low     200    55.59        -        -
+als-en      xsid             low_to_pivot     200    62.54        -        -
+als-en      xsid             pivot_to_low     200    44.58        -        -
+bar-de      tatoeba_challenge low_to_pivot      78    68.20        -        -
+bar-de      tatoeba_challenge pivot_to_low      78    42.95        -        -
+bar-en      maibaam          low_to_pivot      59    67.87        -        -
+bar-en      maibaam          pivot_to_low      59    38.38        -        -
+bar-en      nalibasid        low_to_pivot     200    61.17        -        -
+bar-en      nalibasid        pivot_to_low     200    36.14        -        -
+bar-en      tatoeba_challenge low_to_pivot      97    63.72        -        -
+bar-en      tatoeba_challenge pivot_to_low      97    34.26        -        -
+bar-en      xsid             low_to_pivot       2    87.80        -        -
+bar-en      xsid             pivot_to_low       2    67.07        -        -
+frr-de      tatoeba_challenge low_to_pivot     200    80.64        -        -
+frr-de      tatoeba_challenge pivot_to_low     200    21.69        -        -
+frr-en      tatoeba_challenge low_to_pivot     197    66.42        -        -
+frr-en      tatoeba_challenge pivot_to_low     197    22.58        -        -
+
+asymmetry per test source (low_to_pivot minus pivot_to_low):
+  als-de tatoeba_challenge raw +18.84   anchored -
+  als-de xsid             raw +12.99   anchored -
+  als-en ntrex            raw +20.39   anchored -
+  als-en tatoeba_challenge raw +25.74   anchored -
+  als-en xsid             raw +17.95   anchored -
+  bar-de tatoeba_challenge raw +25.26   anchored -
+  bar-en maibaam          raw +29.48   anchored -
+  bar-en nalibasid        raw +25.03   anchored -
+  bar-en tatoeba_challenge raw +29.45   anchored -
+  bar-en xsid             raw +20.73   anchored -
+  frr-de tatoeba_challenge raw +58.95   anchored -
+  frr-en tatoeba_challenge raw +43.85   anchored -
+
+no baseline supplied, so only the raw column exists. Raw chrF++ is not comparable across directions: pass --baseline with NLLB hypotheses for the same records to get the anchored column, which is.
+
+Sources are never pooled. bar/nalibasid has English originals and glk/gil1000 has Gilaki originals, so they flatter opposite directions; an asymmetry that keeps its sign across both is the model's, not the test set's.

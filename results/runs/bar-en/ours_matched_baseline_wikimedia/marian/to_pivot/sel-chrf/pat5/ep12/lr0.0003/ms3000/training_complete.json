@@ -1,0 +1,40 @@
+{
+ "dev": {
+  "evaluations": 7,
+  "best_eval_loss": 3.72042179107666,
+  "best_eval_chrf2pp": 33.72916064986271,
+  "final_eval_loss": 4.487720966339111,
+  "best_at_fraction": 0.286
+ },
+ "base": "Helsinki-NLP/opus-mt-de-en",
+ "model": "marian",
+ "direction": "to_pivot",
+ "trained_directions": [
+  "to_pivot"
+ ],
+ "tags": {
+  "low": null,
+  "pivot": null,
+  "added": false
+ },
+ "unit": "sentence",
+ "window": 3,
+ "examples": 1413,
+ "train_pairs": 1413,
+ "dev_pairs": 1073,
+ "epochs": 12.0,
+ "learning_rate": 0.0003,
+ "seed": 42,
+ "label_smoothing": 0.0,
+ "dropout": null,
+ "select_on": "chrf",
+ "patience": 5,
+ "warmup_steps": 0,
+ "max_steps": 3000,
+ "batch_size": 16,
+ "accumulation": 4,
+ "seconds": 452.8,
+ "train_loss": 0.591143686907632,
+ "gpu": "NVIDIA H200 NVL",
+ "cuda_visible_devices": "1"
+}

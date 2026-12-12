@@ -1,0 +1,41 @@
+{
+ "language": "bar",
+ "pivot": "en",
+ "arm": "ours",
+ "model": "zeroshot",
+ "direction": "to_pivot",
+ "model_source": "facebook/nllb-200-distilled-600M",
+ "test_pairs": 1807,
+ "test_sources": [
+  "maibaam",
+  "nalibasid",
+  "tatoeba_challenge",
+  "xsid"
+ ],
+ "by_test_source": {
+  "maibaam": {
+   "pairs": 59,
+   "chrf2pp": 34.885939947547335,
+   "chrf2": 35.857565265317085,
+   "bleu": 14.21088839929895
+  },
+  "nalibasid": {
+   "pairs": 1649,
+   "chrf2pp": 37.902236212481206,
+   "chrf2": 40.77820191209437,
+   "bleu": 12.391587089727496
+  },
+  "tatoeba_challenge": {
+   "pairs": 97,
+   "chrf2pp": 23.188852411035164,
+   "chrf2": 23.54984506300411,
+   "bleu": 6.793024753558396
+  }
+ },
+ "chrf2pp": 37.06694873947163,
+ "chrf2": 39.763623452257775,
+ "bleu": 12.1666541287029,
+ "ter": 86.90753690753691,
+ "length_ratio": 1.1809,
+ "comet22": null
+}

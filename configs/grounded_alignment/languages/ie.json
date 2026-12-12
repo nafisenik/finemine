@@ -1,0 +1,25 @@
+{
+ "code": "ie",
+ "name": "Interlingue",
+ "autonym": "Interlingue",
+ "glottolog_name": "Interlingue (Occidental)",
+ "family": "Artificial Language",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Constructed language (Interlingue, formerly Occidental), Latin alphabet, naturalistic Romance vocabulary."
+ ],
+ "target_languages": [
+  "en",
+  "eo"
+ ],
+ "evidence_languages": [
+  "en",
+  "eo",
+  "de"
+ ]
+}

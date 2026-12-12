@@ -1,0 +1,40 @@
+{
+ "run": "fwd_glk_fa_14567",
+ "finished_at": "2026-11-27T22:35:18Z",
+ "strategy": "forward",
+ "model": "gpt-6-astra",
+ "provider": "astra",
+ "thinking": true,
+ "effort": "medium",
+ "temperature": 0.1,
+ "tools": [],
+ "max_source_words": 14567,
+ "languages": [
+  "glk"
+ ],
+ "pivots": [
+  "fa"
+ ],
+ "ours_settings_by_language": {
+  "glk": {
+   "model": "gpt-6-astra",
+   "effort": "medium",
+   "thinking": true,
+   "run": "glk",
+   "documents": 2102
+  }
+ },
+ "settings_drift": {},
+ "single_variable_control": true,
+ "totals_this_invocation": {
+  "documents": 0,
+  "pairs": 0,
+  "source_words": 0,
+  "failed": 0
+ },
+ "documents_total": 6,
+ "source_words_total": 14057,
+ "direction": "pivot_to_low_resource",
+ "synthetic_side": "low",
+ "mirrors": "ours (grounded), which generates in the opposite direction"
+}

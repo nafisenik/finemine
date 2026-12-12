@@ -1,0 +1,28 @@
+{
+ "code": "avk",
+ "name": "Kotava",
+ "autonym": "Kotava",
+ "glottolog_name": "Kotava",
+ "family": "Artificial Language",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Constructed language with an a priori vocabulary not derived from any natural language, so cognates cannot be guessed. Regular phonology and morphology."
+ ],
+ "target_languages": [
+  "en",
+  "eo"
+ ],
+ "evidence_languages": [
+  "en",
+  "eo",
+  "fr",
+  "nl",
+  "es",
+  "it"
+ ]
+}

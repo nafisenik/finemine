@@ -1,0 +1,34 @@
+{
+ "code": "bar",
+ "name": "Bavarian",
+ "autonym": "Boarisch",
+ "glottolog_name": "Bavarian",
+ "family": "Indo-European",
+ "script": "Latin",
+ "script_names": [
+  "LATIN"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Bavarian has no standardised orthography. Spelling varies by author and by region (Bavaria, Austria, South Tyrol), and often within a single article.",
+  "Because there is no standard, do not regularise the source's spelling or infer that a variant spelling is an error."
+ ],
+ "varieties": [
+  "Northern, Central and Southern Bavarian, spanning Bavaria, Austria and South Tyrol."
+ ],
+ "pitfalls": [
+  "Published Bavarian datasets have been criticised for reflecting the spelling preferences of a single speaker. Treat the source page's own spelling as authoritative for that page.",
+  "Standard German is the closest relative and a good source of evidence for names, but Bavarian is not a spelling variant of German."
+ ],
+ "target_languages": [
+  "en",
+  "de"
+ ],
+ "evidence_languages": [
+  "en",
+  "de",
+  "af",
+  "lb"
+ ]
+}

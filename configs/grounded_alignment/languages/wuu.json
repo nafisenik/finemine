@@ -1,0 +1,27 @@
+{
+ "code": "wuu",
+ "name": "Wu",
+ "autonym": "吴语",
+ "glottolog_name": "Wu Chinese",
+ "family": "Sino-Tibetan",
+ "script": "Han",
+ "script_names": [
+  "CJK"
+ ],
+ "direction": "left to right",
+ "role": "source",
+ "orthography": [
+  "Written with Han characters, no spaces between them.",
+  "Written Wu uses colloquial characters that standard Mandarin writing does not, among them 侬 for the second person, 伐 as a question particle and 呃 as a possessive marker. These are correct Wu, not errors.",
+  "Much of Wu Wikipedia is written in Mandarin-influenced prose; where the page uses Wu-specific characters, they are deliberate."
+ ],
+ "target_languages": [
+  "en",
+  "zh"
+ ],
+ "evidence_languages": [
+  "en",
+  "zh",
+  "zh_yue"
+ ]
+}
